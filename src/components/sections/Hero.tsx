@@ -43,7 +43,7 @@ export default function Hero() {
           }}
         >
           <p className="mb-2 text-sm font-medium tracking-[0.3em] text-gray-500 uppercase">
-            Welcome to my universe
+            Welcome
           </p>
           <h1 className="mb-3 text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
             <span className="text-gradient">{personalInfo.fullName}</span>

@@ -34,9 +34,9 @@ export default function SocialOrb() {
           transition={{ duration: 0.6 }}
           className="mb-16 text-center"
         >
-          <span className="mb-2 inline-block text-sm font-medium tracking-[0.2em] text-neon-blue uppercase">
+          {/* <span className="mb-2 inline-block text-sm font-medium tracking-[0.2em] text-neon-blue uppercase">
             06 — Connect
-          </span>
+          </span> */}
           <h2 className="text-3xl font-bold md:text-5xl">
             <span className="text-gradient">Social Orb</span>
           </h2>
@@ -100,22 +100,32 @@ function OrbNode({
         x: { duration: 0.5, delay: position.delay },
         y: { duration: 3, repeat: Infinity, ease: 'easeInOut', delay: position.delay },
       }}
-      whileHover={{
-        scale: 1.2,
-        rotateY: 180,
-        boxShadow: `0 0 40px ${link.color}80`,
+      whileHover="hover"
+      variants={{
+        hover: { scale: 1.2 }
       }}
-      className="group absolute flex h-16 w-16 items-center justify-center rounded-full border border-white/10 bg-black/80 backdrop-blur-sm md:h-20 md:w-20"
+      className="group absolute flex h-16 w-16 items-center justify-center rounded-full md:h-20 md:w-20 hover:z-50"
       style={{ perspective: 600 }}
       aria-label={`Visit ${link.name}`}
     >
-      <Icon
-        size={24}
-        className="transition-colors group-hover:text-white"
-        style={{ color: link.color }}
-      />
+      <motion.div
+        variants={{
+          hover: {
+            rotateY: 360,
+            boxShadow: `0 0 40px ${link.color}80`,
+            transition: { duration: 1, ease: 'easeInOut' }
+          }
+        }}
+        className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-full border border-white/10 bg-black/80 backdrop-blur-sm"
+      >
+        <Icon
+          size={24}
+          className="transition-colors group-hover:text-white"
+          style={{ color: link.color }}
+        />
+      </motion.div>
 
-      <span className="pointer-events-none absolute -bottom-8 rounded-full bg-black/80 px-3 py-1 text-xs font-medium text-gray-300 opacity-0 transition-opacity group-hover:opacity-100">
+      <span className="pointer-events-none absolute -bottom-8 rounded-full bg-black/80 px-3 py-1 text-xs font-medium text-gray-300 opacity-0 transition-opacity group-hover:opacity-100 z-10">
         {link.name}
       </span>
     </motion.a>

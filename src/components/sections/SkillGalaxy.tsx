@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { SiReact, SiNodedotjs, SiExpress, SiMongodb, SiPython, SiTensorflow, SiPytorch, SiCplusplus, SiJavascript, SiTypescript, SiTailwindcss } from 'react-icons/si';
+import { SiReact, SiNodedotjs, SiExpress, SiMongodb, SiPython, SiTensorflow, SiPytorch, SiCplusplus, SiJavascript, SiTypescript, SiTailwindcss, SiGit, SiGithub } from 'react-icons/si';
 import { skills, personalInfo } from '../../data/portfolio';
 import type { Skill } from '../../data/portfolio';
 import { useMediaQuery } from '../../hooks/useScrollSpy';
@@ -19,6 +19,8 @@ const getSkillIcon = (name: string, className: string) => {
     case 'javascript': return <SiJavascript className={className} />;
     case 'typescript': return <SiTypescript className={className} />;
     case 'tailwind css': return <SiTailwindcss className={className} />;
+    case 'git': return <SiGit className={className} />;
+    case 'github': return <SiGithub className={className} />;
     default: return null;
   }
 };
@@ -30,12 +32,19 @@ export default function SkillGalaxy() {
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [hoveredSkill, setHoveredSkill] = useState<Skill | null>(null);
   const [time, setTime] = useState(0);
+  const isHoveredRef = useRef(false);
+
+  useEffect(() => {
+    isHoveredRef.current = !!hoveredSkill;
+  }, [hoveredSkill]);
 
   useEffect(() => {
     if (!isInView) return;
     let frame: number;
     const animate = () => {
-      setTime((t) => t + 0.016);
+      if (!isHoveredRef.current) {
+        setTime((t) => t + 0.016);
+      }
       frame = requestAnimationFrame(animate);
     };
     frame = requestAnimationFrame(animate);
@@ -55,14 +64,14 @@ export default function SkillGalaxy() {
           transition={{ duration: 0.6 }}
           className="mb-12 text-center"
         >
-          <span className="mb-2 inline-block text-sm font-medium tracking-[0.2em] text-neon-purple uppercase">
+          {/* <span className="mb-2 inline-block text-sm font-medium tracking-[0.2em] text-neon-purple uppercase">
             02 — Skills
-          </span>
+          </span> */}
           <h2 className="text-3xl font-bold md:text-5xl">
-            <span className="text-gradient">Skill Galaxy</span>
+            <span className="text-gradient">Skills</span>
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-gray-400">
-            Explore my technology ecosystem — hover to inspect, click to discover related projects.
+            Explore my technology ecosystem
           </p>
         </motion.div>
 
@@ -117,7 +126,7 @@ export default function SkillGalaxy() {
                     onClick={() => setSelectedSkill(skill)}
                     animate={{ scale: isHovered ? 1.3 : 1 }}
                     whileTap={{ scale: 0.9 }}
-                    aria-label={`${skill.name} — ${skill.proficiency}% proficiency`}
+                    // aria-label={`${skill.name} — ${skill.proficiency}% proficiency`}
                   >
                     <motion.div
                       animate={{
@@ -144,8 +153,8 @@ export default function SkillGalaxy() {
                           className="glass absolute -bottom-20 left-1/2 z-20 w-36 -translate-x-1/2 rounded-lg p-2 text-center"
                         >
                           <p className="text-xs font-semibold text-white">{skill.name}</p>
-                          <p className="text-[10px] text-neon-blue">{skill.proficiency}% proficiency</p>
-                          <p className="text-[10px] text-gray-400">{skill.years} yrs experience</p>
+                          {/* <p className="text-[10px] text-neon-blue">{skill.proficiency}% proficiency</p> */}
+                          {/* <p className="text-[10px] text-gray-400">{skill.years} yrs experience</p> */}
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -219,7 +228,7 @@ function SkillPanel({ skill, onClose }: { skill: Skill; onClose: () => void }) {
           </button>
         </div>
 
-        <div className="mb-4">
+        {/* <div className="mb-4">
           <div className="mb-1 flex justify-between text-sm">
             <span className="text-gray-400">Proficiency</span>
             <span className="text-neon-blue">{skill.proficiency}%</span>
@@ -233,9 +242,9 @@ function SkillPanel({ skill, onClose }: { skill: Skill; onClose: () => void }) {
               style={{ background: skill.color }}
             />
           </div>
-        </div>
+        </div> */}
 
-        <p className="mb-4 text-sm text-gray-400">{skill.years} years of experience</p>
+        {/* <p className="mb-4 text-sm text-gray-400">{skill.years} years of experience</p> */}
 
         <h4 className="mb-2 text-sm font-medium text-white">Related Projects</h4>
         <ul className="space-y-2">

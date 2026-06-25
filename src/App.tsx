@@ -19,7 +19,7 @@ export default function App() {
         <About />
         <SkillGalaxy />
         <ProjectConstellation />
-        <Resume />
+        {/* <Resume /> */}
         <Terminal />
         <SocialOrb />
       </main>

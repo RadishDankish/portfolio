@@ -30,7 +30,7 @@ export default function Navbar() {
           className="cursor-pointer text-lg font-semibold tracking-tight text-white transition-colors hover:text-neon-blue"
           aria-label="Go to home"
         >
-          <span className="text-gradient">DA</span>
+          <span className="text-gradient">D</span>
         </button>
 
         <ul className="hidden items-center gap-1 md:flex">
@@ -38,11 +38,10 @@ export default function Navbar() {
             <li key={link.id}>
               <button
                 onClick={() => handleNav(link.id)}
-                className={`relative cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                  activeSection === link.id
+                className={`relative cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${activeSection === link.id
                     ? 'text-neon-blue'
                     : 'text-gray-400 hover:text-white'
-                }`}
+                  }`}
               >
                 {link.label}
                 {activeSection === link.id && (
@@ -81,11 +80,10 @@ export default function Navbar() {
                 <li key={link.id}>
                   <button
                     onClick={() => handleNav(link.id)}
-                    className={`w-full cursor-pointer rounded-lg px-4 py-2.5 text-left text-sm font-medium transition-colors ${
-                      activeSection === link.id
+                    className={`w-full cursor-pointer rounded-lg px-4 py-2.5 text-left text-sm font-medium transition-colors ${activeSection === link.id
                         ? 'bg-neon-blue/10 text-neon-blue'
                         : 'text-gray-400 hover:bg-white/5 hover:text-white'
-                    }`}
+                      }`}
                   >
                     {link.label}
                   </button>

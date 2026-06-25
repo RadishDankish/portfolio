@@ -44,27 +44,27 @@ export interface SocialLink {
 
 export const personalInfo = {
   name: 'Danish',
-  fullName: 'Danish Ahmed',
-  role: 'Full Stack Developer & ML Engineer',
+  fullName: 'Danish Nazib Ansari',
+  role: 'Software Engineer',
   taglines: [
-    'Full Stack Developer',
-    'Machine Learning Engineer',
-    'AI Enthusiast',
-    'Problem Solver',
+    'Software Developer',
+    'AI Engineer',
+    'Fitness Nerd'
   ],
-  email: 'danish@example.com',
-  location: 'Earth, Milky Way',
+  email: ['danishansari27032005@gmail.com','danish2732005@gmail.com'],
+  location: 'Nashik,Maharashtra',
   resumeUrl: '/resume.pdf',
   about: {
     story:
-      'I build immersive digital experiences at the intersection of full-stack development and machine learning. From neural networks to pixel-perfect interfaces, I thrive on turning complex problems into elegant, performant solutions.',
+      "I'm a developer who loves learning and building. Whether it's training AI models or making things to make my life easier, I enjoy turning ideas into real projects. You'll often find me reading machine learning research papers, experimenting with generative AI, and constantly exploring new technologies to understand how they work.",
     experience:
-      '5+ years crafting web applications, ML pipelines, and AI-powered products. I have shipped production systems serving thousands of users and contributed to open-source projects across the JavaScript and Python ecosystems.',
+      "I have experience working on CNN-based deep learning research, where I implemented and improved models through experimentation, analysis, and research-driven development. Beyond my research experience, I've independently built projects in full-stack development, AI agents, and generative AI, continuously learning by turning ideas into real-world applications.",
     interests: [
-      'Deep Learning & Computer Vision',
-      'Interactive Web Experiences',
-      'Distributed Systems',
-      'Creative Coding',
+      'Convolutional Networks',
+      'Web development',
+      'Agentic AI',
+      'Gen AI',
+      'Large Language Models',
     ],
     goals:
       'To push the boundaries of what is possible when AI meets exceptional user experience — building tools that feel magical yet remain accessible to everyone.',
@@ -85,7 +85,7 @@ export const skills: Skill[] = [
     orbitRadius: 120,
     orbitSpeed: 0.3,
     orbitOffset: 0,
-    projects: ['Nebula Dashboard', 'Quantum Chat'],
+    projects: ['Auction platform'],
   },
   {
     name: 'Node.js',
@@ -95,7 +95,7 @@ export const skills: Skill[] = [
     orbitRadius: 140,
     orbitSpeed: 0.25,
     orbitOffset: 45,
-    projects: ['API Gateway', 'Real-time Sync Engine'],
+    projects: ['Auction platform'],
   },
   {
     name: 'Express',
@@ -105,7 +105,7 @@ export const skills: Skill[] = [
     orbitRadius: 160,
     orbitSpeed: 0.22,
     orbitOffset: 90,
-    projects: ['API Gateway', 'Auth Microservice'],
+    projects: ['Auction platform'],
   },
   {
     name: 'MongoDB',
@@ -115,7 +115,7 @@ export const skills: Skill[] = [
     orbitRadius: 180,
     orbitSpeed: 0.2,
     orbitOffset: 135,
-    projects: ['Nebula Dashboard', 'Data Pipeline'],
+    projects: ['Auction platform'],
   },
   {
     name: 'Python',
@@ -125,7 +125,7 @@ export const skills: Skill[] = [
     orbitRadius: 200,
     orbitSpeed: 0.18,
     orbitOffset: 180,
-    projects: ['Vision AI', 'ML Pipeline'],
+    projects: ['Drug respurposing predictor'],
   },
   {
     name: 'TensorFlow',
@@ -135,7 +135,7 @@ export const skills: Skill[] = [
     orbitRadius: 220,
     orbitSpeed: 0.16,
     orbitOffset: 225,
-    projects: ['Vision AI', 'Predictive Analytics'],
+    projects: ['Plant Disease Predictor'],
   },
   {
     name: 'PyTorch',
@@ -145,7 +145,7 @@ export const skills: Skill[] = [
     orbitRadius: 240,
     orbitSpeed: 0.14,
     orbitOffset: 270,
-    projects: ['Neural Style Transfer', 'NLP Engine'],
+    projects: ['Retinal firing rate predictor'],
   },
   {
     name: 'C++',
@@ -155,7 +155,7 @@ export const skills: Skill[] = [
     orbitRadius: 260,
     orbitSpeed: 0.12,
     orbitOffset: 315,
-    projects: ['Performance Engine', 'Game Physics'],
+    projects: [''],
   },
   {
     name: 'JavaScript',
@@ -165,17 +165,7 @@ export const skills: Skill[] = [
     orbitRadius: 130,
     orbitSpeed: 0.28,
     orbitOffset: 30,
-    projects: ['Nebula Dashboard', 'Quantum Chat', 'Portfolio Universe'],
-  },
-  {
-    name: 'TypeScript',
-    proficiency: 93,
-    years: 4,
-    color: '#3178C6',
-    orbitRadius: 150,
-    orbitSpeed: 0.24,
-    orbitOffset: 75,
-    projects: ['Nebula Dashboard', 'Type-safe API Client'],
+    projects: ['Portfolio Website','Auction Platform'],
   },
   {
     name: 'Tailwind CSS',
@@ -186,6 +176,46 @@ export const skills: Skill[] = [
     orbitSpeed: 0.21,
     orbitOffset: 120,
     projects: ['Portfolio Universe', 'Design System'],
+  },
+  {
+    name: 'Git',
+    proficiency: 85,
+    years: 4,
+    color: '#F05032',
+    orbitRadius: 150,
+    orbitSpeed: 0.24,
+    orbitOffset: 75,
+    projects: [],
+  },
+  {
+    name: 'GitHub',
+    proficiency: 90,
+    years: 4,
+    color: '#ffffff',
+    orbitRadius: 190,
+    orbitSpeed: 0.19,
+    orbitOffset: 160,
+    projects: [],
+  },
+  {
+    name: 'LangChain',
+    proficiency: 80,
+    years: 1,
+    color: '#32CD32',
+    orbitRadius: 210,
+    orbitSpeed: 0.17,
+    orbitOffset: 200,
+    projects: [],
+  },
+  {
+    name: 'Hugging Face',
+    proficiency: 85,
+    years: 1,
+    color: '#FFD21E',
+    orbitRadius: 230,
+    orbitSpeed: 0.15,
+    orbitOffset: 250,
+    projects: [],
   },
 ];
 

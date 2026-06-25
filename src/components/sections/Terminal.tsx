@@ -27,7 +27,7 @@ export default function Terminal() {
     { type: 'output', content: 'Type "help" to see available commands.' },
     { type: 'output', content: '' },
   ]);
-  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [suggestions, setSuggestions] = useState<string[]>(['help']);
 
   useEffect(() => {
     if (outputRef.current) {
@@ -132,7 +132,7 @@ export default function Terminal() {
     setHistoryIndex(-1);
     processCommand(input);
     setInput('');
-    setSuggestions([]);
+    setSuggestions(['help']);
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -172,7 +172,7 @@ export default function Terminal() {
       const matches = terminalCommands.filter((c) => c.startsWith(value.toLowerCase()));
       setSuggestions(matches);
     } else {
-      setSuggestions([]);
+      setSuggestions(['help']);
     }
   };
 
@@ -185,9 +185,9 @@ export default function Terminal() {
           transition={{ duration: 0.6 }}
           className="mb-12 text-center"
         >
-          <span className="mb-2 inline-block text-sm font-medium tracking-[0.2em] text-neon-purple uppercase">
+          {/* <span className="mb-2 inline-block text-sm font-medium tracking-[0.2em] text-neon-purple uppercase">
             05 — Terminal
-          </span>
+          </span> */}
           <h2 className="text-3xl font-bold md:text-5xl">
             <span className="text-gradient">AI Terminal</span>
           </h2>
@@ -231,20 +231,36 @@ export default function Terminal() {
               </div>
             ))}
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 relative">
               <span className="text-neon-blue">&gt;</span>
-              <input
-                ref={inputRef}
-                type="text"
-                value={input}
-                onChange={(e) => handleInputChange(e.target.value)}
-                onKeyDown={handleKeyDown}
-                className="flex-1 bg-transparent text-white outline-none"
-                placeholder="Type a command..."
-                aria-label="Terminal input"
-                autoComplete="off"
-                spellCheck={false}
-              />
+              
+              <div className="relative flex-1 flex items-center">
+                {(!input || (suggestions.length > 0 && suggestions[0].startsWith(input.toLowerCase()))) && (
+                  <div className="absolute left-0 right-0 flex items-center pointer-events-none text-gray-600 z-0">
+                    {input ? (
+                      <>
+                        <span className="invisible whitespace-pre">{input}</span>
+                        <span>{suggestions[0].slice(input.length)}</span>
+                      </>
+                    ) : (
+                      <span>help <span className="text-gray-700 text-xs ml-1">(Press Tab to auto-fill)</span></span>
+                    )}
+                  </div>
+                )}
+                
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={input}
+                  onChange={(e) => handleInputChange(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  className="w-full bg-transparent text-white outline-none relative z-10"
+                  aria-label="Terminal input"
+                  autoComplete="off"
+                  spellCheck={false}
+                />
+              </div>
+
               <motion.span
                 animate={{ opacity: [1, 0] }}
                 transition={{ duration: 0.8, repeat: Infinity }}
@@ -253,7 +269,7 @@ export default function Terminal() {
               />
             </div>
 
-            {suggestions.length > 0 && (
+            {input && suggestions.length > 0 && (
               <div className="mt-2 text-xs text-gray-500">
                 Suggestions: {suggestions.join(', ')} (Tab to autocomplete)
               </div>

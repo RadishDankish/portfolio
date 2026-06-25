@@ -30,14 +30,12 @@ export default function Resume() {
           transition={{ duration: 0.6 }}
           className="mb-12 text-center"
         >
-          <span className="mb-2 inline-block text-sm font-medium tracking-[0.2em] text-neon-blue uppercase">
-            04 — Resume
-          </span>
+        
           <h2 className="text-3xl font-bold md:text-5xl">
-            <span className="text-gradient">Mission Log</span>
+            <span className="text-gradient">Resume</span>
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-gray-400">
-            An interactive timeline of my journey through education, experience, and achievements.
+            An timeline of my journey through education, experience, and achievements.
           </p>
         </motion.div>
 
@@ -52,19 +50,18 @@ export default function Resume() {
             <span>resume.exe — interactive mode</span>
           </div>
 
-          <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {/* <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {[
-              { label: 'Experience', value: '5+ yrs' },
-              { label: 'Projects', value: '20+' },
-              { label: 'Technologies', value: `${skills.length}+` },
-              { label: 'Certifications', value: '2' },
+              
+              
+              
             ].map((stat) => (
               <div key={stat.label} className="rounded-xl border border-white/5 bg-white/3 p-4 text-center">
                 <p className="text-2xl font-bold text-white">{stat.value}</p>
                 <p className="text-xs text-gray-500">{stat.label}</p>
               </div>
             ))}
-          </div>
+          </div> */}
 
           <div className="relative">
             <div className="absolute top-0 left-6 h-full w-px bg-gradient-to-b from-neon-blue via-neon-purple to-transparent md:left-1/2 md:-translate-x-px" />

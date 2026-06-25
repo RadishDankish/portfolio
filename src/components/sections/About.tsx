@@ -26,15 +26,15 @@ export default function About() {
           transition={{ duration: 0.6 }}
           className="mb-16 text-center"
         >
-          <span className="mb-2 inline-block text-sm font-medium tracking-[0.2em] text-neon-blue uppercase">
+          {/* <span className="mb-2 inline-block text-sm font-medium tracking-[0.2em] text-neon-blue uppercase">
             01 — About
-          </span>
+          </span> */}
           <h2 className="text-3xl font-bold md:text-5xl">
             <span className="text-gradient">About Me</span>
           </h2>
         </motion.div>
 
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-12">
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -65,13 +65,13 @@ export default function About() {
               </div>
             </div>
 
-            <div className="glass rounded-2xl p-6 md:p-8">
+            {/* <div className="glass rounded-2xl p-6 md:p-8">
               <h3 className="mb-3 text-lg font-semibold text-white">Goals</h3>
               <p className="leading-relaxed text-gray-400">{personalInfo.about.goals}</p>
-            </div>
+            </div> */}
           </motion.div>
 
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.4 }}
@@ -82,7 +82,7 @@ export default function About() {
               onFileUpload={handleFileUpload}
               onModeChange={setVideoMode}
             />
-          </motion.div>
+          </motion.div> */}
         </div>
       </div>
     </section>
