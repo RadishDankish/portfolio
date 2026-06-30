@@ -305,6 +305,46 @@ export const projects: Project[] = [
     size: 1.1,
   },
 
+  {
+    id: 'Image to LaTeX OCR',
+    title: 'Image to LaTeX OCR',
+    summary:
+      'A deep learning model built in PyTorch that converts images of mathematical equations into LaTeX markup using a CNN encoder and LSTM decoder.',
+    description:
+      'This project implements an end-to-end Image-to-LaTeX system using PyTorch and the CROHME 2019 handwritten mathematical expression dataset. A Convolutional Neural Network (CNN) extracts visual features from equation images, while an LSTM sequence decoder generates the corresponding LaTeX tokens. The project includes custom dataset preprocessing, vocabulary creation, tokenization, and sequence generation for accurate mathematical expression recognition.',
+    features: [
+      'CNN encoder for extracting spatial features from handwritten equation images',
+      'LSTM decoder for sequential LaTeX token generation',
+      'Custom vocabulary creation, tokenization, padding, and batching pipeline',
+    ],
+    techStack: [
+      'Python',
+      'PyTorch',
+      'Torchvision',
+      'NumPy',
+      'Pandas',
+      'PIL',
+      'Matplotlib',
+    ],
+    github: 'https://github.com/RadishDankish/LATEX_OCR',
+    live: '',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVZ9LP-r6clZ1rBQEmhvG7JGtT6gQ9HsHHRw&s',
+    challenges: [
+      'Designing a preprocessing pipeline to normalize handwritten equations and create a robust LaTeX vocabulary',
+      'Handling variable-length LaTeX sequences through padding, masking, and efficient batching',
+      'Training the encoder-decoder architecture while preventing overfitting and maintaining stable sequence generation',
+      'Managing image feature extraction and sequence decoding efficiently for accurate mathematical expression recognition',
+    ],
+    learnings: [
+      'Built an end-to-end encoder-decoder architecture combining CNNs and LSTMs for sequence prediction',
+      'Gained practical experience with custom PyTorch datasets, dataloaders, and training loops',
+      'Developed a deeper understanding of OCR pipelines, computer vision, and deep learning for handwritten mathematical expression recognition',
+    ],
+    x: 70,
+    y: 35,
+    size: 1.1,
+  },
+
   
 ];
 
