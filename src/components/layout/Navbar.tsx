@@ -1,98 +1,145 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { HiMenuAlt3, HiX } from 'react-icons/hi';
-import { navLinks } from '../../data/portfolio';
-import { useScrollSpy } from '../../hooks/useScrollSpy';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { navLinks, coins } from '../../data/portfolio';
+import { useGame } from '../../game/GameContext';
+import { sound } from '../../game/sounds';
 import { scrollToSection } from '../../utils/helpers';
+import { usePrefersReducedMotion } from '../../hooks/useReducedMotionHelpers';
 
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const sectionIds = navLinks.map((l) => l.id);
-  const activeSection = useScrollSpy(sectionIds);
+  const { level, levelCodename, scrollProgress, activeSection, coinsCollected, score, soundOn, toggleSound, godMode } = useGame();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [prevLevel, setPrevLevel] = useState(level);
+  const [levelFlash, setLevelFlash] = useState(false);
+  const reduce = usePrefersReducedMotion();
 
-  const handleNav = (id: string) => {
+  useEffect(() => {
+    if (level > prevLevel) {
+      setLevelFlash(true);
+      sound.play('levelup');
+      const t = setTimeout(() => setLevelFlash(false), 1300);
+      setPrevLevel(level);
+      return () => clearTimeout(t);
+    }
+    setPrevLevel(level);
+  }, [level, prevLevel]);
+
+  const go = (id: string) => {
+    sound.play('click');
     scrollToSection(id);
-    setMobileOpen(false);
+    setMenuOpen(false);
   };
 
   return (
-    <motion.nav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
-      className="fixed top-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-4xl -translate-x-1/2"
-      role="navigation"
-      aria-label="Main navigation"
-    >
-      <div className="glass flex items-center justify-between rounded-2xl px-4 py-3 md:px-6">
-        <button
-          onClick={() => handleNav('hero')}
-          className="cursor-pointer text-lg font-semibold tracking-tight text-white transition-colors hover:text-neon-blue"
-          aria-label="Go to home"
-        >
-          <span className="text-gradient">D</span>
-        </button>
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className="border-b-[3px] border-ink bg-cream/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
+          {/* Player badge */}
+          <button onClick={() => go('hero')} className="group flex items-center gap-2.5" aria-label="Go to top">
+            <span className="pixel-border-sm flex h-10 w-10 items-center justify-center bg-hot font-pixel text-xs text-cream transition-transform group-hover:-translate-y-0.5">
+              P1
+            </span>
+            <span className="text-left leading-none">
+              <span className="font-pixel block text-[10px] text-ink">DANISH</span>
+              <span className={`font-pixel mt-1 block text-[8px] ${godMode ? 'text-grape' : 'text-ink-soft'}`}>
+                {godMode ? 'GOD MODE' : `LVL ${level}`}
+              </span>
+            </span>
+          </button>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => (
-            <li key={link.id}>
-              <button
-                onClick={() => handleNav(link.id)}
-                className={`relative cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${activeSection === link.id
-                    ? 'text-neon-blue'
-                    : 'text-gray-400 hover:text-white'
+          {/* Desktop nav */}
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Levels">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <button
+                  key={link.id}
+                  onClick={() => go(link.id)}
+                  onMouseEnter={() => sound.play('hover')}
+                  className={`pixel-border-sm flex items-center gap-1.5 px-2.5 py-1.5 font-pixel text-[8px] transition-transform hover:-translate-y-0.5 ${
+                    isActive ? 'bg-coin text-ink' : 'bg-paper text-ink hover:bg-white'
                   }`}
-              >
-                {link.label}
-                {activeSection === link.id && (
-                  <motion.span
-                    layoutId="nav-indicator"
-                    className="absolute inset-0 -z-10 rounded-lg bg-neon-blue/10"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </button>
-            </li>
-          ))}
-        </ul>
+                  aria-current={isActive ? 'true' : undefined}
+                >
+                  <span className={isActive ? 'text-ink/60' : 'text-hot'}>{String(link.level).padStart(2, '0')}</span>
+                  {link.short.toUpperCase()}
+                </button>
+              );
+            })}
+          </nav>
 
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="cursor-pointer rounded-lg p-2 text-gray-400 transition-colors hover:text-white md:hidden"
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <HiX size={22} /> : <HiMenuAlt3 size={22} />}
-        </button>
+          {/* HUD stats */}
+          <div className="flex items-center gap-2">
+            <div className="pixel-border-sm hidden items-center gap-2 bg-paper px-2.5 py-1.5 sm:flex">
+              <span className="coin-spin block h-3.5 w-3.5 rounded-full border-2 border-ink bg-coin" aria-hidden="true" />
+              <span className="font-pixel text-[9px] text-ink">
+                {coinsCollected.length}/{coins.length}
+              </span>
+              <span className="hidden h-3.5 w-px bg-ink/20 md:block" />
+              <span className="font-pixel hidden text-[9px] text-ink md:block">{String(score).padStart(6, '0')}</span>
+            </div>
+            <button
+              onClick={toggleSound}
+              className="pixel-border-sm bg-paper px-2 py-1.5 font-pixel text-[8px] text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+              aria-label={soundOn ? 'Mute sound' : 'Enable sound'}
+            >
+              {soundOn ? 'SOUND ON' : 'SOUND OFF'}
+            </button>
+            <button
+              onClick={() => { setMenuOpen((m) => !m); sound.play('click'); }}
+              className="pixel-border-sm bg-ink px-3 py-1.5 font-pixel text-[9px] text-cream lg:hidden"
+              aria-expanded={menuOpen}
+              aria-label="Toggle menu"
+            >
+              {menuOpen ? 'X' : '≡'}
+            </button>
+          </div>
+        </div>
+
+        {/* XP bar + level ticker */}
+        <div className="flex items-center gap-3 border-t-[3px] border-ink bg-paper px-4 py-1.5">
+          <span className="font-pixel hidden text-[8px] text-ink-soft sm:block">XP</span>
+          <div className="h-3 flex-1 border-2 border-ink bg-cream p-[2px]">
+            <div className="xp-fill h-full" style={{ width: `${scrollProgress}%` }} />
+          </div>
+          <motion.span
+            key={level}
+            initial={reduce ? false : { scale: 1.4 }}
+            animate={{ scale: 1 }}
+            className={`font-pixel shrink-0 text-[8px] ${levelFlash ? 'text-hot' : 'text-ink-soft'}`}
+          >
+            LVL {level} — {levelCodename}
+          </motion.span>
+        </div>
       </div>
 
+      {/* Mobile menu */}
       <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="glass mt-2 rounded-2xl p-4 md:hidden"
+        {menuOpen && (
+          <motion.nav
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-b-[3px] border-ink bg-cream lg:hidden"
+            aria-label="Levels"
           >
-            <ul className="flex flex-col gap-1">
+            <ul className="mx-auto max-w-7xl px-4 py-3">
               {navLinks.map((link) => (
                 <li key={link.id}>
                   <button
-                    onClick={() => handleNav(link.id)}
-                    className={`w-full cursor-pointer rounded-lg px-4 py-2.5 text-left text-sm font-medium transition-colors ${activeSection === link.id
-                        ? 'bg-neon-blue/10 text-neon-blue'
-                        : 'text-gray-400 hover:bg-white/5 hover:text-white'
-                      }`}
+                    onClick={() => go(link.id)}
+                    className="pixel-border-sm mb-2 flex w-full items-center gap-3 bg-paper px-3 py-2 text-left"
                   >
-                    {link.label}
+                    <span className="font-pixel text-[9px] text-hot">LVL {link.level}</span>
+                    <span className="font-pixel text-[10px] text-ink">{link.label}</span>
                   </button>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </header>
   );
 }

@@ -2,6 +2,9 @@ export function scrollToSection(id: string) {
   const element = document.getElementById(id);
   if (element) {
     element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.history?.replaceState) {
+      window.history.replaceState(null, '', `#/${id}`);
+    }
   }
 }
 

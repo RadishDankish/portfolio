@@ -1,15 +1,16 @@
-export interface Skill {
+export interface SkillNode {
+  id: string;
   name: string;
+  category: 'WEB DEV' | 'ML & DL' | 'GEN / AGENTIC AI' | 'TOOLS';
+  level: number;
   proficiency: number;
   years: number;
   color: string;
-  orbitRadius: number;
-  orbitSpeed: number;
-  orbitOffset: number;
+  requires?: string[];
   projects: string[];
 }
 
-export interface Project {
+export interface Quest {
   id: string;
   title: string;
   summary: string;
@@ -19,11 +20,10 @@ export interface Project {
   github?: string;
   live?: string;
   image: string;
-  challenges: string[];
+  difficulty: 1 | 2 | 3 | 4 | 5;
+  boss: { title: string; description: string };
   learnings: string[];
-  x: number;
-  y: number;
-  size: number;
+  xp: number;
 }
 
 export interface TimelineItem {
@@ -42,397 +42,680 @@ export interface SocialLink {
   color: string;
 }
 
+export interface CoinSpot {
+  id: string;
+  section: string;
+  x: number;
+  y: number;
+  label: string;
+}
+
+export interface Achievement {
+  id: string;
+  title: string;
+  description: string;
+  glyph: string;
+}
+
 export const personalInfo = {
   name: 'Danish',
   fullName: 'Danish Nazib Ansari',
+  handle: 'RadishDankish',
   role: 'Software Engineer',
+  class: 'FULL-STACK MAGE',
+  difficulty: 4,
+  website: 'dankishradish.vercel.app',
   taglines: [
     'Software Developer',
     'AI Engineer',
-    'Fitness Nerd'
+    'Fitness Nerd',
   ],
-  email: ['danishansari27032005@gmail.com','danish2732005@gmail.com'],
-  location: 'Nashik,Maharashtra',
+  email: ['danish27032005@gmail.com'],
+  location: 'Nashik, Maharashtra',
   resumeUrl: '/resume.pdf',
+  stats: [
+    { label: 'DSA', name: 'Data Structures', value: 85, color: '#2E5BFF' },
+    { label: 'WEB', name: 'Web Development', value: 90, color: '#FF3E6C' },
+    { label: 'ML', name: 'Machine Learning', value: 88, color: '#7B2FFF' },
+    { label: 'DL', name: 'Deep Learning', value: 87, color: '#4CC9F0' },
+    { label: 'GEN', name: 'Generative AI', value: 85, color: '#3DDC97' },
+    { label: 'AGT', name: 'Agentic AI', value: 88, color: '#FFD23F' },
+  ],
   about: {
     story:
       "I'm a developer who loves learning and building. Whether it's training AI models or making things to make my life easier, I enjoy turning ideas into real projects. You'll often find me reading machine learning research papers, experimenting with generative AI, and constantly exploring new technologies to understand how they work.",
     experience:
-      "I have experience working on CNN-based deep learning research, where I implemented and improved models through experimentation, analysis, and research-driven development. Beyond my research experience, I've independently built projects in full-stack development, AI agents, and generative AI, continuously learning by turning ideas into real-world applications.",
+      "I'm an undergraduate researcher at IIIT Delhi working across deep learning and generative AI — from CNNs that predict retinal firing rates to conditional diffusion models that replace electromagnetic simulations. Alongside research, I build full-stack products like a real-time MERN auction platform and multi-agent research systems with LangGraph, RAG, and automated fact-checking.",
     interests: [
       'Convolutional Networks',
-      'Web development',
+      'Deep Learning',
       'Agentic AI',
       'Gen AI',
       'Large Language Models',
+      'Fitness Nerd',
     ],
     goals:
       'To push the boundaries of what is possible when AI meets exceptional user experience — building tools that feel magical yet remain accessible to everyone.',
   },
-  video: {
-    type: 'youtube' as const,
-    url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-    mp4: '',
-  },
 };
 
-export const skills: Skill[] = [
+export const skills: SkillNode[] = [
+  // WEB DEV
   {
-    name: 'React',
-    proficiency: 95,
-    years: 4,
-    color: '#61DAFB',
-    orbitRadius: 120,
-    orbitSpeed: 0.3,
-    orbitOffset: 0,
-    projects: ['Auction platform'],
-  },
-  {
-    name: 'Node.js',
+    id: 'htmlcss',
+    name: 'HTML5 / CSS',
+    category: 'WEB DEV',
+    level: 90,
     proficiency: 90,
     years: 4,
-    color: '#68A063',
-    orbitRadius: 140,
-    orbitSpeed: 0.25,
-    orbitOffset: 45,
-    projects: ['Auction platform'],
+    color: '#FF6B35',
+    projects: ['Portfolio', 'Auction Platform'],
   },
   {
-    name: 'Express',
+    id: 'javascript',
+    name: 'JavaScript',
+    category: 'WEB DEV',
+    level: 88,
     proficiency: 88,
-    years: 3,
-    color: '#888888',
-    orbitRadius: 160,
-    orbitSpeed: 0.22,
-    orbitOffset: 90,
-    projects: ['Auction platform'],
+    years: 4,
+    color: '#FFD23F',
+    projects: ['Portfolio', 'Auction Platform'],
   },
   {
-    name: 'MongoDB',
+    id: 'react',
+    name: 'React',
+    category: 'WEB DEV',
+    level: 90,
+    proficiency: 90,
+    years: 3,
+    color: '#FF3E6C',
+    requires: ['javascript'],
+    projects: ['Auction Platform'],
+  },
+  {
+    id: 'tailwind',
+    name: 'Tailwind CSS',
+    category: 'WEB DEV',
+    level: 90,
+    proficiency: 90,
+    years: 3,
+    color: '#4CC9F0',
+    requires: ['htmlcss'],
+    projects: ['Portfolio', 'Design System'],
+  },
+  {
+    id: 'framer',
+    name: 'Framer Motion',
+    category: 'WEB DEV',
+    level: 85,
+    proficiency: 85,
+    years: 2,
+    color: '#7B2FFF',
+    requires: ['react'],
+    projects: ['Portfolio'],
+  },
+  {
+    id: 'threejs',
+    name: 'Three.js',
+    category: 'WEB DEV',
+    level: 72,
+    proficiency: 72,
+    years: 1,
+    color: '#3DDC97',
+    requires: ['javascript'],
+    projects: ['Portfolio'],
+  },
+  {
+    id: 'nodejs',
+    name: 'Node.js',
+    category: 'WEB DEV',
+    level: 85,
     proficiency: 85,
     years: 3,
-    color: '#47A248',
-    orbitRadius: 180,
-    orbitSpeed: 0.2,
-    orbitOffset: 135,
-    projects: ['Auction platform'],
+    color: '#3DDC97',
+    requires: ['javascript'],
+    projects: ['Auction Platform'],
   },
   {
-    name: 'Python',
-    proficiency: 92,
-    years: 5,
-    color: '#3776AB',
-    orbitRadius: 200,
-    orbitSpeed: 0.18,
-    orbitOffset: 180,
-    projects: ['Drug respurposing predictor'],
+    id: 'express',
+    name: 'Express.js',
+    category: 'WEB DEV',
+    level: 85,
+    proficiency: 85,
+    years: 3,
+    color: '#4A3F75',
+    requires: ['nodejs'],
+    projects: ['Auction Platform'],
   },
   {
-    name: 'TensorFlow',
+    id: 'mongodb',
+    name: 'MongoDB',
+    category: 'WEB DEV',
+    level: 85,
+    proficiency: 85,
+    years: 3,
+    color: '#00A86B',
+    requires: ['nodejs'],
+    projects: ['Auction Platform'],
+  },
+  {
+    id: 'sql',
+    name: 'SQL',
+    category: 'WEB DEV',
+    level: 80,
     proficiency: 80,
     years: 2,
-    color: '#FF6F00',
-    orbitRadius: 220,
-    orbitSpeed: 0.16,
-    orbitOffset: 225,
+    color: '#FFB020',
+    projects: ['Age Prediction CV Pipeline'],
+  },
+
+  // ML & DL
+  {
+    id: 'python',
+    name: 'Python',
+    category: 'ML & DL',
+    level: 93,
+    proficiency: 93,
+    years: 4,
+    color: '#2E5BFF',
+    projects: ['Plant Disease Predictor', 'Drug Repurposing Predictor', 'Image to LaTeX OCR', 'Retina Model'],
+  },
+  {
+    id: 'numpy',
+    name: 'NumPy',
+    category: 'ML & DL',
+    level: 88,
+    proficiency: 88,
+    years: 4,
+    color: '#4CC9F0',
+    requires: ['python'],
+    projects: ['Drug Repurposing Predictor'],
+  },
+  {
+    id: 'pandas',
+    name: 'Pandas',
+    category: 'ML & DL',
+    level: 88,
+    proficiency: 88,
+    years: 4,
+    color: '#4A3F75',
+    requires: ['python'],
+    projects: ['Drug Repurposing Predictor'],
+  },
+  {
+    id: 'sklearn',
+    name: 'Scikit-Learn',
+    category: 'ML & DL',
+    level: 82,
+    proficiency: 82,
+    years: 2,
+    color: '#FFD23F',
+    requires: ['python'],
+    projects: ['Drug Repurposing Predictor'],
+  },
+  {
+    id: 'tensorflow',
+    name: 'TensorFlow',
+    category: 'ML & DL',
+    level: 80,
+    proficiency: 80,
+    years: 2,
+    color: '#FF8C42',
+    requires: ['python'],
     projects: ['Plant Disease Predictor'],
   },
   {
+    id: 'pytorch',
     name: 'PyTorch',
-    proficiency: 78,
-    years: 2,
-    color: '#EE4C2C',
-    orbitRadius: 240,
-    orbitSpeed: 0.14,
-    orbitOffset: 270,
-    projects: ['Retinal firing rate predictor'],
-  },
-  {
-    name: 'C++',
-    proficiency: 75,
-    years: 3,
-    color: '#00599C',
-    orbitRadius: 260,
-    orbitSpeed: 0.12,
-    orbitOffset: 315,
-    projects: [''],
-  },
-  {
-    name: 'JavaScript',
-    proficiency: 95,
-    years: 5,
-    color: '#F7DF1E',
-    orbitRadius: 130,
-    orbitSpeed: 0.28,
-    orbitOffset: 30,
-    projects: ['Portfolio Website','Auction Platform'],
-  },
-  {
-    name: 'Tailwind CSS',
-    proficiency: 90,
-    years: 3,
-    color: '#06B6D4',
-    orbitRadius: 170,
-    orbitSpeed: 0.21,
-    orbitOffset: 120,
-    projects: ['Portfolio Universe', 'Design System'],
-  },
-  {
-    name: 'Git',
+    category: 'ML & DL',
+    level: 85,
     proficiency: 85,
-    years: 4,
-    color: '#F05032',
-    orbitRadius: 150,
-    orbitSpeed: 0.24,
-    orbitOffset: 75,
-    projects: [],
+    years: 2,
+    color: '#FF3E6C',
+    requires: ['python'],
+    projects: ['Image to LaTeX OCR', 'Diffusion E-Field Model'],
   },
+
+  // GEN / AGENTIC AI
   {
-    name: 'GitHub',
-    proficiency: 90,
-    years: 4,
-    color: '#ffffff',
-    orbitRadius: 190,
-    orbitSpeed: 0.19,
-    orbitOffset: 160,
-    projects: [],
-  },
-  {
+    id: 'langchain',
     name: 'LangChain',
+    category: 'GEN / AGENTIC AI',
+    level: 85,
+    proficiency: 85,
+    years: 1,
+    color: '#3DDC97',
+    requires: ['python'],
+    projects: ['Research Agent'],
+  },
+  {
+    id: 'langgraph',
+    name: 'LangGraph',
+    category: 'GEN / AGENTIC AI',
+    level: 88,
+    proficiency: 88,
+    years: 1,
+    color: '#2E5BFF',
+    requires: ['langchain'],
+    projects: ['Research Agent', 'Equity Research System'],
+  },
+  {
+    id: 'huggingface',
+    name: 'Hugging Face',
+    category: 'GEN / AGENTIC AI',
+    level: 82,
+    proficiency: 82,
+    years: 1,
+    color: '#FFB020',
+    requires: ['python'],
+    projects: [],
+  },
+  {
+    id: 'mcp',
+    name: 'MCP',
+    category: 'GEN / AGENTIC AI',
+    level: 80,
     proficiency: 80,
     years: 1,
-    color: '#32CD32',
-    orbitRadius: 210,
-    orbitSpeed: 0.17,
-    orbitOffset: 200,
+    color: '#7B2FFF',
+    requires: ['langgraph'],
+    projects: ['Equity Research System'],
+  },
+
+  // TOOLS
+  {
+    id: 'dsa',
+    name: 'DSA',
+    category: 'TOOLS',
+    level: 85,
+    proficiency: 85,
+    years: 3,
+    color: '#7B2FFF',
     projects: [],
   },
   {
-    name: 'Hugging Face',
-    proficiency: 85,
-    years: 1,
-    color: '#FFD21E',
-    orbitRadius: 230,
-    orbitSpeed: 0.15,
-    orbitOffset: 250,
+    id: 'git',
+    name: 'Git',
+    category: 'TOOLS',
+    level: 88,
+    proficiency: 88,
+    years: 4,
+    color: '#FF6B35',
     projects: [],
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    category: 'TOOLS',
+    level: 88,
+    proficiency: 88,
+    years: 4,
+    color: '#1A1035',
+    requires: ['git'],
+    projects: [],
+  },
+  {
+    id: 'cpp',
+    name: 'C++',
+    category: 'TOOLS',
+    level: 85,
+    proficiency: 85,
+    years: 3,
+    color: '#00599C',
+    projects: [],
+  },
+  {
+    id: 'java',
+    name: 'Java',
+    category: 'TOOLS',
+    level: 78,
+    proficiency: 78,
+    years: 2,
+    color: '#E76F00',
+    projects: ['Angry Birds Clone'],
   },
 ];
 
-export const projects: Project[] = [
+export const projects: Quest[] = [
   {
-    id: 'Plant Disease Predictor',
-    title: 'Plant Disease Predictor',
-    summary: 'This project uses a CNN to predict diseases a plant has based on image of its leaves',
+    id: 'auction-platform',
+    title: 'Auction Platform',
+    summary: 'Full-stack MERN auction platform with real-time bidding and JWT auth.',
     description:
-      'This model was trained by me from scratch on a dataset of plant leaves images. The model can predict various diseases in plants and can be used by farmers to identify diseases in their crops and take appropriate measures to prevent them. I created a simple Flask API for the model and a simple frontend to interact with the model.',
+      'Built a full-stack online auction platform using the MERN stack featuring real-time bidding, secure JWT-based authentication with bcrypt password hashing, and role-based access control for buyers, sellers, and admins. Designed RESTful APIs for auction and bid management with structured MongoDB schemas.',
     features: [
-      'Prediction of various diseases in plants',
-      'Identifies diseases in crops',
+      'Real-time bidding over websockets',
+      'JWT auth with bcrypt password hashing',
+      'Role-based access control (buyer / seller / admin)',
+      'RESTful APIs for auction and bid management',
     ],
-    techStack: ['Python', 'TensorFlow'],
-    github: 'https://github.com/RadishDankish/plant_disease_predictor',
+    techStack: ['MongoDB', 'Express', 'React', 'Node.js', 'JWT'],
+    github: '',
     live: '',
-    image: 'https://media.istockphoto.com/id/483451251/photo/fungal-attack.jpg?s=612x612&w=is&k=20&c=ep_rsP802fNJy7gj8twmCYGMfOUtP0O1JFPxqnEeGPo=',
-    challenges: [
-    ],
+    image: '/img/quest-auction.svg',
+    difficulty: 4,
+    boss: {
+      title: 'BOSS: The Sniping Bidder',
+      description:
+        'Kept bids consistent under race conditions — multiple users bidding in the same milliseconds without double-counts or stale state.',
+    },
     learnings: [
-      'Learned how to train a CNN model from scratch',
-      'Learned how to create a Flask API',
+      'Designed real-time systems with websockets and optimistic UI updates',
+      'Learned secure auth flows: JWT lifecycles, bcrypt hashing, RBAC',
     ],
-    x: 15,
-    y: 20,
-    size: 1.2,
+    xp: 400,
   },
-
-
   {
-    id: 'Dengue Drug Efficacy Predictor',
-    title: 'Dengue Drug Efficacy Predictor',
-    summary: 'A machine learning pipeline to predict the efficacy of existing drugs against the dengue virus using ChEMBL data.',
+    id: 'equity-research-system',
+    title: 'Equity Research System',
+    summary: 'Autonomous multi-agent system that generates fact-checked equity research reports.',
     description:
-      'Designed and implemented a machine learning pipeline to predict the efficacy of existing drugs against the dengue virus. Using curated datasets from ChEMBL, the system extracts molecular descriptors and bioactivity features, performs preprocessing and feature selection, and evaluates multiple classification algorithms to classify compounds as potentially effective or ineffective for dengue treatment.',
+      'Built a multi-agent stock analysis system using LangGraph that combines financial data, technical indicators, news, company filings, and peer analysis to generate research reports with source-backed insights. Added automated fact-checking, citation verification, bull-vs-bear analysis, and historical backtesting to evaluate the accuracy and reliability of the generated reports.',
+    features: [
+      'Multi-agent pipeline over financial data, indicators, news and filings',
+      'Source-backed report generation with citations',
+      'Automated fact-checking and citation verification',
+      'Bull-vs-bear analysis plus historical backtesting for reliability',
+    ],
+    techStack: ['LangGraph', 'RAG', 'MCP', 'Python'],
+    github: '',
+    live: '',
+    image: '/img/quest-equity.svg',
+    difficulty: 5,
+    boss: {
+      title: 'BOSS: The Hallucination Chimera',
+      description:
+        'Forced every claim to survive automated fact-checking, citation verification and backtesting before it could reach the report.',
+    },
+    learnings: [
+      'Architected multi-agent orchestration with LangGraph state machines',
+      'Learned to evaluate LLM output quality with backtesting and citation checks',
+    ],
+    xp: 600,
+  },
+  {
+    id: 'research-agent',
+    title: 'Research Agent',
+    summary: 'Multi-agent system that turns research papers into summaries, code, and talk scripts.',
+    description:
+      'Designed a multi-agent research automation system in LangGraph with an orchestrator managing three specialized agents for paper retrieval and summarization, code implementation, and presentation scripting. Enabled end-to-end conversion of research papers into structured summaries, working code, and talk-ready scripts.',
+    features: [
+      'Orchestrator agent delegating to three specialized agents',
+      'Paper retrieval and academic summarization',
+      'Automatic code implementation from paper methods',
+      'Presentation scripting for talk-ready output',
+    ],
+    techStack: ['LangGraph', 'Multi-Agent', 'GenAI', 'Python'],
+    github: '',
+    live: '',
+    image: '/img/quest-research.svg',
+    difficulty: 4,
+    boss: {
+      title: 'BOSS: Context Overflow',
+      description:
+        'Kept long papers inside context limits while preserving the details that matter for faithful summaries and working code.',
+    },
+    learnings: [
+      'Designed orchestrator-worker multi-agent patterns',
+      'Learned chunking and retrieval strategies for long technical documents',
+    ],
+    xp: 450,
+  },
+  {
+    id: 'image-to-latex-ocr',
+    title: 'Image to LaTeX OCR',
+    summary: 'PyTorch CNN encoder + LSTM decoder with Bahdanau attention that converts handwritten equations to LaTeX.',
+    description:
+      'Developed an Image-to-LaTeX OCR system using a CNN encoder → LSTM decoder architecture with Bahdanau attention to convert handwritten mathematical equations into LaTeX markup. Trained on the CROHME 2019 handwritten mathematical expression dataset with custom preprocessing, tokenization, and sequence generation pipelines.',
+    features: [
+      'CNN encoder for extracting spatial features from handwritten equations',
+      'LSTM decoder with Bahdanau attention for LaTeX token generation',
+      'Custom vocabulary creation, tokenization, padding, and batching pipeline',
+    ],
+    techStack: ['Python', 'PyTorch', 'CNN', 'LSTM', 'NumPy'],
+    github: 'https://github.com/RadishDankish/LATEX_OCR',
+    live: '',
+    image: '/img/quest-latex.svg',
+    difficulty: 4,
+    boss: {
+      title: 'BOSS: The Variable Sphinx',
+      description:
+        'Handled variable-length LaTeX sequences with padding, masking and stable encoder-decoder training without overfitting.',
+    },
+    learnings: [
+      'Built an end-to-end encoder-decoder architecture with attention',
+      'Gained practical experience with custom PyTorch datasets, dataloaders and training loops',
+    ],
+    xp: 450,
+  },
+  {
+    id: 'dengue-drug-efficacy-predictor',
+    title: 'Drug Repurposing Predictor',
+    summary: 'ML pipeline predicting existing drug efficacy against dengue using ChEMBL bioactivity data.',
+    description:
+      'Designed and implemented a machine learning pipeline to predict the efficacy of existing drugs against the dengue virus using curated datasets from ChEMBL. Extracted molecular descriptors and bioactivity features, and evaluated multiple classification algorithms including Random Forest, XGBoost, SVM and Linear Regression.',
     features: [
       'Data extraction and curation of bioactivity datasets from ChEMBL',
-      'Feature engineering and extraction of chemical/molecular descriptors',
-      'Comparative evaluation of multiple classification models (Random Forest, XGBoost, SVM)',
-      'Cross-validation evaluation using accuracy and r^2 metrics for optimal model selection',
+      'Molecular descriptor and bioactivity feature engineering',
+      'Comparative evaluation of Random Forest, XGBoost, SVM and Linear Regression',
+      'Cross-validation evaluation for optimal model selection',
     ],
     techStack: ['Python', 'Scikit-Learn', 'XGBoost', 'Pandas'],
     github: '',
     live: '',
-    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtQzR4eerRLfnuWiEpv4t6-MWGMqzkilBq9w&s',
-    challenges: [
-      'Handling highly imbalanced bioactivity datasets and high-dimensional molecular descriptor features',
-      'Optimizing hyper-parameters across diverse machine learning algorithms to maximize cross-validation metrics',
-    ],
+    image: '/img/quest-dengue.svg',
+    difficulty: 4,
+    boss: {
+      title: 'BOSS: The Imbalance Hydra',
+      description:
+        'Tamed a highly imbalanced bioactivity dataset with high-dimensional molecular descriptors without letting the metric mislead.',
+    },
     learnings: [
-      'Acquired expertise in parsing bioactivity data and utilizing molecular descriptors for drug discovery',
-      'Mastered feature selection techniques and evaluation of comparative classification pipelines',
+      'Parsing bioactivity data and using molecular descriptors for drug discovery',
+      'Feature selection and comparative classification pipeline evaluation',
     ],
-    x: 75,
-    y: 35,
-    size: 1.1,
+    xp: 400,
   },
-
-
   {
-    id: 'Angry Birds Clone',
-    title: 'Angry Birds Clone',
-    summary: 'A desktop replica of the classic Angry Birds game built in Java using the libGDX framework and OOP design patterns.',
+    id: 'plant-disease-predictor',
+    title: 'Plant Disease Predictor',
+    summary: 'A CNN trained from scratch that diagnoses plant diseases from leaf images.',
     description:
-      'This project is recreation of Angry Birds, built using Java and the libGDX game development framework. It implements core game design patterns and Object-Oriented Programming (OOP) concepts like inheritance, polymorphism, encapsulation, and composition to manage game states, bird behaviors, pig behaviors, and destructible structures. The game features realistic slingshot physics, collision detection, and score tracking.',
+      'This model was trained by me from scratch on a dataset of plant leaf images. The model can predict various diseases in plants and can be used by farmers to identify diseases in their crops and take appropriate measures. I created a simple Flask API for the model and a simple frontend to interact with the model.',
+    features: [
+      'Prediction of various diseases in plants',
+      'Identifies diseases in crops via a Flask API',
+    ],
+    techStack: ['Python', 'TensorFlow', 'Flask', 'CNN'],
+    github: 'https://github.com/RadishDankish/plant_disease_predictor',
+    live: '',
+    image: '/img/quest-plant.svg',
+    difficulty: 3,
+    boss: {
+      title: 'BOSS: The Rot Lord',
+      description:
+        'Battled noisy real-world leaf photos with inconsistent lighting to reach reliable accuracy across 15+ disease classes.',
+    },
+    learnings: [
+      'Trained a CNN model from scratch on an imagedataset',
+      'Built and served a Flask API for model inference',
+    ],
+    xp: 300,
+  },
+  {
+    id: 'angry-birds-clone',
+    title: 'Angry Birds Clone',
+    summary: 'Desktop replica of Angry Birds built in Java with libGDX and classic OOP patterns.',
+    description:
+      'A recreation of Angry Birds built using Java and the libGDX game development framework. It implements core game design patterns and Object-Oriented Programming concepts like inheritance, polymorphism, encapsulation, and composition to manage game states, bird behaviors, pig behaviors, and destructible structures. The game features realistic slingshot physics, collision detection, and score tracking.',
     features: [
       'Slingshot physics with trajectory path prediction',
-      'Distinct bird types with unique abilities (Red, Chuck, Bomb) leveraging polymorphism',
+      'Distinct bird types with unique abilities leveraging polymorphism',
       'Destructible structures and pigs with health/collision handling',
-      'Game state management (Menu, Level Selection, Playing, Pause, Game Over)',
+      'Game state management (Menu, Level Select, Playing, Pause, Game Over)',
     ],
-    techStack: ['Java', 'libGDX'],
+    techStack: ['Java', 'libGDX', 'OOP'],
     github: 'https://github.com/IIItd-stu/angrybirds/',
     live: '',
-    image: 'https://cdn-www.bluestacks.com/bs-images/angry-birds-lords-EN-banner.png',
-    challenges: [
-      'Implementing stable collision responses and object destruction cascading without a heavy external physics engine',
-      'Structuring the game loop and managing memory to prevent resource leaks when switching between screens in libGDX',
-    ],
+    image: '/img/quest-angrybirds.svg',
+    difficulty: 3,
+    boss: {
+      title: 'BOSS: Physics Chaos',
+      description:
+        'Achieved stable collision responses and cascading destruction without a heavy external physics engine.',
+    },
     learnings: [
-      'Mastered core OOP concepts like inheritance and polymorphism to design clean, modular game entities',
-      'Learned scene graphs, rendering pipelines, input handling, and assets lifecycle management in libGDX',
+      'Mastered inheritance and polymorphism for modular game entities',
+      'Learned scene graphs, rendering pipelines and asset lifecycle in libGDX',
     ],
-    x: 45,
-    y: 50,
-    size: 1.1,
+    xp: 350,
   },
-
-  {
-    id: 'Image to LaTeX OCR',
-    title: 'Image to LaTeX OCR',
-    summary:
-      'A deep learning model built in PyTorch that converts images of mathematical equations into LaTeX markup using a CNN encoder and LSTM decoder.',
-    description:
-      'This project implements an end-to-end Image-to-LaTeX system using PyTorch and the CROHME 2019 handwritten mathematical expression dataset. A Convolutional Neural Network (CNN) extracts visual features from equation images, while an LSTM sequence decoder generates the corresponding LaTeX tokens. The project includes custom dataset preprocessing, vocabulary creation, tokenization, and sequence generation for accurate mathematical expression recognition.',
-    features: [
-      'CNN encoder for extracting spatial features from handwritten equation images',
-      'LSTM decoder for sequential LaTeX token generation',
-      'Custom vocabulary creation, tokenization, padding, and batching pipeline',
-    ],
-    techStack: [
-      'Python',
-      'PyTorch',
-      'Torchvision',
-      'NumPy',
-      'Pandas',
-      'PIL',
-      'Matplotlib',
-    ],
-    github: 'https://github.com/RadishDankish/LATEX_OCR',
-    live: '',
-    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVZ9LP-r6clZ1rBQEmhvG7JGtT6gQ9HsHHRw&s',
-    challenges: [
-      'Designing a preprocessing pipeline to normalize handwritten equations and create a robust LaTeX vocabulary',
-      'Handling variable-length LaTeX sequences through padding, masking, and efficient batching',
-      'Training the encoder-decoder architecture while preventing overfitting and maintaining stable sequence generation',
-      'Managing image feature extraction and sequence decoding efficiently for accurate mathematical expression recognition',
-    ],
-    learnings: [
-      'Built an end-to-end encoder-decoder architecture combining CNNs and LSTMs for sequence prediction',
-      'Gained practical experience with custom PyTorch datasets, dataloaders, and training loops',
-      'Developed a deeper understanding of OCR pipelines, computer vision, and deep learning for handwritten mathematical expression recognition',
-    ],
-    x: 70,
-    y: 35,
-    size: 1.1,
-  },
-
-  
 ];
 
 export const timeline: TimelineItem[] = [
   {
-    id: 'edu-1',
+    id: 'edu-x',
     type: 'education',
-    title: 'B.S. Computer Science',
-    organization: 'University of Technology',
-    period: '2018 — 2022',
-    description: 'Focus on AI/ML, algorithms, and software engineering. Dean\'s List all semesters.',
+    title: 'CBSE (Class X)',
+    organization: 'Delhi Public School, Nashik',
+    period: '2020 — 2021',
+    description: 'Scored 97%. First contact with code — and with arcade games.',
   },
   {
-    id: 'exp-1',
-    type: 'experience',
-    title: 'Senior Full Stack Developer',
-    organization: 'TechNova Inc.',
-    period: '2023 — Present',
-    description: 'Lead development of ML-powered analytics platform serving 50K+ users. Architect microservices infrastructure.',
-  },
-  {
-    id: 'exp-2',
-    type: 'experience',
-    title: 'ML Engineer Intern',
-    organization: 'AI Labs',
+    id: 'edu-xii',
+    type: 'education',
+    title: 'HSC (Class XII)',
+    organization: 'Matoshri Junior College, Nashik',
     period: '2022 — 2023',
-    description: 'Built computer vision models for industrial quality inspection. Published research on efficient neural architectures.',
+    description: 'Scored 84%. Physics, chemistry and maths — the original skill tree.',
   },
   {
-    id: 'ach-1',
+    id: 'ach-odyssey',
     type: 'achievement',
-    title: 'Hackathon Winner',
-    organization: 'Global AI Hackathon 2023',
-    period: '2023',
-    description: 'First place among 500+ teams for real-time disaster response AI system.',
+    title: 'Organizer — Arcade Games',
+    organization: "Odyssey '24, IIIT Delhi",
+    period: 'Jan 2024',
+    description: 'Ran the arcade games stall at the college fest. Also volunteered across the event.',
   },
   {
-    id: 'cert-1',
-    type: 'certification',
-    title: 'TensorFlow Developer Certificate',
-    organization: 'Google',
-    period: '2023',
-    description: 'Advanced machine learning and deep learning specialization.',
+    id: 'edu-college',
+    type: 'education',
+    title: 'B.Tech — CS & Biosciences',
+    organization: 'IIIT Delhi',
+    period: '2023 — Present',
+    description: 'CGPA 8.72. Focus on machine learning, deep learning and software engineering.',
   },
   {
-    id: 'cert-2',
-    type: 'certification',
-    title: 'AWS Solutions Architect',
-    organization: 'Amazon Web Services',
-    period: '2024',
-    description: 'Cloud architecture, deployment, and scalability expertise.',
+    id: 'exp-retina',
+    type: 'experience',
+    title: 'Undergraduate Researcher',
+    organization: 'Large-Scale Retina Model · Guide: Prof. Shamik Sarkar',
+    period: 'Aug 2025 — Dec 2025',
+    description:
+      'Engineered and optimized CNN architectures with dilated convolutions and skip connections to predict retinal firing rates from salamander neural datasets — improving prediction correlation from 0.744 to 0.770, closing 68% of the gap to the 0.780 theoretical ceiling.',
+  },
+  {
+    id: 'exp-auction',
+    type: 'experience',
+    title: 'Auction Platform',
+    organization: 'Full-Stack Build · MERN',
+    period: 'May 2026 — Present',
+    description:
+      'Built a full-stack auction platform with real-time bidding, JWT auth with bcrypt hashing, role-based access control and RESTful APIs.',
+  },
+  {
+    id: 'exp-ocr',
+    type: 'experience',
+    title: 'Image to LaTeX OCR',
+    organization: 'Deep Learning Build · PyTorch',
+    period: 'Jun 2026',
+    description:
+      'CNN encoder → LSTM decoder with Bahdanau attention for converting handwritten equations into LaTeX, trained on the CROHME 2019 dataset.',
+  },
+  {
+    id: 'exp-research-agent',
+    type: 'experience',
+    title: 'Research Agent',
+    organization: 'Multi-Agent Systems · LangGraph',
+    period: 'Jul 2026 — Present',
+    description:
+      'Orchestrator agent managing three specialized agents for paper retrieval, code implementation and presentation scripting.',
+  },
+  {
+    id: 'exp-diffusion',
+    type: 'experience',
+    title: 'Undergraduate Researcher',
+    organization: 'Diffusion-Based E-Field Prediction · Guide: Prof. Shamik Sarkar',
+    period: 'Aug 2026 — Present',
+    description:
+      'Developing a conditional diffusion model to predict 3D electric fields from peripheral nerve anatomy and magnetic coil configurations, evaluated against EM-solver ground truth using field reconstruction error.',
+  },
+  {
+    id: 'exp-age-cv',
+    type: 'experience',
+    title: 'Undergraduate Assistant',
+    organization: 'CV Pipeline for Age Prediction · Guide: Prof. Gaurav Ahuja',
+    period: 'Aug 2026 — Present',
+    description:
+      'Building an end-to-end computer vision pipeline for automated facial recognition using YOLOv8, OpenCV, DeepFace and ArcFace, with FAISS vector similarity search and PostgreSQL storage.',
+  },
+  {
+    id: 'ach-placement',
+    type: 'achievement',
+    title: 'Placement Committee Member',
+    organization: 'IIIT Delhi',
+    period: 'Aug 2026 — Present',
+    description: 'Coordinating placement activities and industry outreach for the batch.',
   },
 ];
 
 export const socialLinks: SocialLink[] = [
-  { name: 'GitHub', url: 'https://github.com', icon: 'github', color: '#ffffff' },
-  { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin', color: '#0A66C2' },
-  { name: 'Twitter/X', url: 'https://twitter.com', icon: 'twitter', color: '#1DA1F2' },
-  { name: 'Instagram', url: 'https://instagram.com', icon: 'instagram', color: '#E4405F' },
-  { name: 'Email', url: 'mailto:danish@example.com', icon: 'email', color: '#00d4ff' },
+  { name: 'GitHub', url: 'https://github.com/RadishDankish', icon: 'github', color: '#FF3E6C' },
+  { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin', color: '#2E5BFF' },
+  { name: 'Twitter/X', url: 'https://twitter.com', icon: 'twitter', color: '#4CC9F0' },
+  { name: 'Instagram', url: 'https://instagram.com', icon: 'instagram', color: '#7B2FFF' },
+  { name: 'Email', url: 'mailto:danish27032005@gmail.com', icon: 'email', color: '#FFD23F' },
 ];
 
-export const navLinks = [
-  { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'resume', label: 'Resume' },
-  { id: 'terminal', label: 'Terminal' },
-  { id: 'socials', label: 'Socials' },
-];
-
-export interface SpiralNode {
+export interface SectionLevel {
   id: string;
   label: string;
-  shortLabel: string;
-  section: string;
-  preview: string;
-  angle: number;
+  short: string;
+  level: number;
+  codename: string;
 }
 
-export const spiralNodes: SpiralNode[] = [
-  { id: 'about', label: 'About Me', shortLabel: 'About', section: 'about', preview: 'My story, experience & goals', angle: 0 },
-  { id: 'skills', label: 'Skills', shortLabel: 'Skills', section: 'skills', preview: 'Explore my skill galaxy', angle: 60 },
-  { id: 'projects', label: 'Projects', shortLabel: 'Projects', section: 'projects', preview: 'Explore my project constellation', angle: 120 },
-  { id: 'resume', label: 'Resume', shortLabel: 'Resume', section: 'resume', preview: 'View my interactive timeline & download CV', angle: 180 },
-  { id: 'terminal', label: 'Terminal', shortLabel: 'Terminal', section: 'terminal', preview: 'Try the AI command interface', angle: 240 },
-  { id: 'socials', label: 'Socials', shortLabel: 'Socials', section: 'socials', preview: 'Connect with me across platforms', angle: 300 },
+export const navLinks: SectionLevel[] = [
+  { id: 'hero', label: 'START', short: 'Start', level: 1, codename: 'ATTRACT MODE' },
+  { id: 'about', label: 'CHARACTER', short: 'Character', level: 2, codename: 'CHARACTER SELECT' },
+  { id: 'skills', label: 'SKILL TREE', short: 'Skills', level: 3, codename: 'SKILL TREE' },
+  { id: 'projects', label: 'QUESTS', short: 'Quests', level: 4, codename: 'QUEST LOG' },
+  { id: 'timeline', label: 'CAMPAIGN', short: 'Campaign', level: 5, codename: 'ORIGIN STORY' },
+  { id: 'devverse', label: 'DEVVERSE', short: 'World', level: 6, codename: 'THE DEVVERSE' },
+  { id: 'terminal', label: 'DEBUG', short: 'Debug', level: 7, codename: 'DEBUG CONSOLE' },
+  { id: 'socials', label: 'CONTINUE?', short: 'Continue', level: 8, codename: 'CONTINUE SCREEN' },
+];
+
+export const coins: CoinSpot[] = [
+  { id: 'coin-hero', section: 'hero', x: 12, y: 70, label: 'HIDDEN IN PLAIN SIGHT' },
+  { id: 'coin-about', section: 'about', x: 88, y: 25, label: 'BEHIND THE STATS' },
+  { id: 'coin-skills', section: 'skills', x: 8, y: 40, label: 'TREE HUGGER' },
+  { id: 'coin-projects', section: 'projects', x: 92, y: 60, label: 'LOOT GOBLIN' },
+  { id: 'coin-timeline', section: 'timeline', x: 6, y: 75, label: 'TIME TRAVELER' },
+  { id: 'coin-devverse', section: 'devverse', x: 93, y: 30, label: 'OTHER SIDE OF THE MAP' },
+  { id: 'coin-terminal', section: 'terminal', x: 90, y: 30, label: 'CONSOLE COWBOY' },
+  { id: 'coin-socials', section: 'socials', x: 10, y: 50, label: 'SOCIAL BUTTERFLY' },
+];
+
+export const achievements: Achievement[] = [
+  { id: 'boot', title: 'BOOT SEQUENCE', description: 'Inserted coin and started the game', glyph: '▶' },
+  { id: 'explorer', title: 'EXPLORER', description: 'Visited every level on the map', glyph: '★' },
+  { id: 'hoarder', title: 'COIN HOARDER', description: 'Collected every hidden coin', glyph: '◆' },
+  { id: 'curious', title: 'QUEST ARCHIVIST', description: 'Opened every quest dossier', glyph: '?' },
+  { id: 'skillmaster', title: 'SKILL MASTER', description: 'Unlocked every skill in the tree', glyph: '✦' },
+  { id: 'hacker', title: '1337 H4X0R', description: 'Typed a command in the debug console', glyph: '$' },
+  { id: 'worldwalker', title: 'WORLD WALKER', description: 'Discovered every zone in the Devverse', glyph: '⌂' },
+  { id: 'social', title: 'PARTY LEADER', description: 'Reached the continue screen', glyph: '@' },
 ];
 
 export const terminalCommands = [
@@ -444,4 +727,314 @@ export const terminalCommands = [
   'socials',
   'contact',
   'clear',
+  'sudo hire me',
 ];
+
+/* ================= Devverse world metadata ================= */
+
+export interface WorldZone {
+  id: string;
+  name: string;
+  color: string;
+  blurb: string;
+}
+
+export const worldZones: WorldZone[] = [
+  { id: 'neural-lab', name: 'Neural Lab', color: '#2E5BFF', blurb: 'CNN research & experiments' },
+  { id: 'build-district', name: 'Build District', color: '#FF3E6C', blurb: 'Full-stack applications' },
+  { id: 'agent-factory', name: 'Agent Factory', color: '#FFD23F', blurb: 'AI agents & automation' },
+  { id: 'arcade', name: 'The Arcade', color: '#7B2FFF', blurb: 'Experiments & play' },
+  { id: 'rooftop', name: 'The Rooftop', color: '#4CC9F0', blurb: 'About, resume & contact' },
+];
+
+export const spiralNodes = navLinks.map((l) => ({
+  id: l.id,
+  label: l.label,
+  short: l.short,
+  section: l.id,
+  preview: l.codename,
+  angle: 0,
+}));
+
+/* ================= Dossier data (world + quest log share this) ================= */
+
+export interface DossierLink {
+  label: string;
+  url: string;
+  kind: 'github' | 'live' | 'paper' | 'doc';
+}
+
+export interface QuestDoc {
+  problem: string;
+  approach: string;
+  architecture: string;
+  results?: string;
+  contributions: string[];
+  links: DossierLink[];
+}
+
+/** Extended per-project dossier content. Merged with `projects` entries. */
+export const questDocs: Record<string, QuestDoc> = {
+  'auction-platform': {
+    problem:
+      'Most auction demos fake the "live" part — no real-time bidding, weak auth, and no way to separate buyers, sellers and admins. I wanted the whole loop, built properly.',
+    approach:
+      'Built the platform MERN-stack-first, then layered the hard parts: real-time bidding over websockets, JWT auth with bcrypt hashing, and role-based access control enforced on both client and API.',
+    architecture:
+      'React client with role-aware views · Express REST APIs for auctions and bids · MongoDB with structured bid/auction schemas · JWT session lifecycle with bcrypt password hashing · WebSocket channel broadcasting bid events.',
+    results:
+      'Full auction lifecycle works end to end: listing, real-time bidding, and role-gated seller/admin management.',
+    contributions: [
+      'Designed RESTful APIs for auction and bid management with structured MongoDB schemas',
+      'Implemented JWT auth with bcrypt hashing and RBAC (buyer / seller / admin)',
+      'Built real-time bidding with websockets and conflict-safe bid updates',
+    ],
+    links: [],
+  },
+  'equity-research-system': {
+    problem:
+      'LLM-generated research reports are fast but untrustworthy — they hallucinate numbers and cite nothing. The question: can agents produce equity research you would actually stake a decision on?',
+    approach:
+      'Composed a multi-agent LangGraph pipeline that gathers financial data, technical indicators, news, filings and peer analysis — then forces every claim through automated fact-checking, citation verification, bull-vs-bear analysis and historical backtesting before it reaches the report.',
+    architecture:
+      'LangGraph orchestrator with specialized data agents · RAG over filings and news with citations · MCP-connected data tools · Fact-check + citation-verification agents · Backtesting harness scoring report conclusions against history.',
+    results:
+      'Reports are generated with source-backed insights and measurable reliability checks — accuracy is evaluated, not assumed.',
+    contributions: [
+      'Designed the multi-agent orchestration and state flow in LangGraph',
+      'Built the fact-checking and citation-verification layer',
+      'Implemented bull-vs-bear analysis and historical backtesting for report evaluation',
+    ],
+    links: [],
+  },
+  'research-agent': {
+    problem:
+      'Reading a research paper end-to-end takes hours; reproducing it takes days. I wanted an agent that turns a paper into a summary, a working implementation, and a talk — automatically.',
+    approach:
+      'Built an orchestrator agent in LangGraph that delegates to three specialized agents: one for paper retrieval and summarization, one for code implementation, and one for presentation scripting — each feeding the next.',
+    architecture:
+      'Orchestrator-worker pattern in LangGraph · Retrieval + summarization agent · Code-generation agent grounded in the paper\'s methods · Presentation-scripting agent producing talk-ready output.',
+    contributions: [
+      'Designed the orchestrator and the three-worker decomposition',
+      'Built the retrieval and academic summarization pipeline',
+      'Wired paper → code → script end-to-end conversion',
+    ],
+    links: [],
+  },
+  'image-to-latex-ocr': {
+    problem:
+      'Handwritten equations are trapped on paper. Turning an image into correct LaTeX is a sequence problem — pixels in, tokens out — with no clean alignment between them.',
+    approach:
+      'Trained a CNN encoder → LSTM decoder with Bahdanau attention on the CROHME 2019 handwritten expression dataset, with a custom preprocessing, tokenization and padding pipeline built from scratch.',
+    architecture:
+      'CNN visual feature encoder · LSTM sequence decoder with Bahdanau attention · Custom LaTeX vocabulary, tokenizer and batching pipeline.',
+    results:
+      'End-to-end conversion of handwritten equation images into LaTeX markup, trained and evaluated on the CROHME 2019 benchmark.',
+    contributions: [
+      'Built the encoder-decoder architecture and training loop in PyTorch',
+      'Designed the preprocessing and tokenization pipeline',
+      'Tuned and evaluated sequence generation quality',
+    ],
+    links: [{ label: 'GitHub', url: 'https://github.com/RadishDankish/LATEX_OCR', kind: 'github' }],
+  },
+  'dengue-drug-efficacy-predictor': {
+    problem:
+      'Drug discovery against dengue means screening enormous compound libraries. Could existing, already-approved drugs be repurposed instead of starting from zero?',
+    approach:
+      'Built an ML pipeline over curated ChEMBL bioactivity data: extract molecular descriptors and bioactivity features, then race multiple classifiers — Random Forest, XGBoost, SVM and Linear Regression — under cross-validation to find the most reliable predictor of efficacy.',
+    architecture:
+      'ChEMBL data extraction and curation · Molecular descriptor + bioactivity feature engineering · Comparative model evaluation with cross-validation.',
+    results:
+      'A working comparative pipeline that classifies compounds as potentially effective or ineffective for dengue treatment.',
+    contributions: [
+      'Designed the bioactivity data extraction and curation pipeline',
+      'Implemented feature engineering over molecular descriptors',
+      'Ran comparative model evaluation and selection',
+    ],
+    links: [],
+  },
+  'plant-disease-predictor': {
+    problem:
+      'Farmers often can\'t identify crop disease until the damage is done. A CNN trained to read leaf images could catch it early.',
+    approach:
+      'Trained a CNN from scratch on plant leaf imagery to classify diseases, then served it through a Flask API with a simple frontend so it\'s actually usable from a phone in a field.',
+    architecture:
+      'Custom CNN classifier trained from scratch · Flask inference API · Minimal frontend for image upload and prediction.',
+    results:
+      'The model predicts various plant diseases from leaf images and is usable via a simple API + frontend.',
+    contributions: [
+      'Trained the CNN from scratch on the leaf dataset',
+      'Built the Flask API and interaction frontend',
+    ],
+    links: [{ label: 'GitHub', url: 'https://github.com/RadishDankish/plant_disease_predictor', kind: 'github' }],
+  },
+  'angry-birds-clone': {
+    problem:
+      'Could I rebuild the physics-driven destruction of Angry Birds — slings, collisions, collapsing structures — using only clean OOP design and no heavy physics engine?',
+    approach:
+      'Recreated Angry Birds in Java with libGDX, modeling birds, pigs and structures with inheritance and polymorphism, and hand-rolling stable collision responses and destruction cascades.',
+    architecture:
+      'libGDX scene graph and rendering pipeline · Game state machine (Menu, Level Select, Playing, Pause, Game Over) · Entity hierarchy with polymorphic bird abilities · Custom collision and destruction handling.',
+    contributions: [
+      'Designed the entity hierarchy and game state machine',
+      'Implemented slingshot physics with trajectory prediction',
+      'Built collision response and cascading destruction',
+    ],
+    links: [{ label: 'GitHub', url: 'https://github.com/IIItd-stu/angrybirds/', kind: 'github' }],
+  },
+};
+
+/* ---------- Research dossiers (Neural Lab interactables) ---------- */
+
+export interface ResearchDoc {
+  id: string;
+  title: string;
+  lab: string;
+  period: string;
+  guide: string;
+  problem: string;
+  approach: string;
+  architecture: string;
+  results: string;
+  contributions: string[];
+  techStack: string[];
+  links: DossierLink[];
+}
+
+export const researchDocs: ResearchDoc[] = [
+  {
+    id: 'research-retina',
+    title: 'Large-Scale Model of the Retina',
+    lab: 'Neural Lab — IIIT Delhi',
+    period: 'Aug 2025 — Dec 2025',
+    guide: 'Prof. Shamik Sarkar',
+    problem:
+      'Predict how retinal ganglion cells fire in response to visual stimuli — a core problem in computational neuroscience, and one where every fraction of correlation matters.',
+    approach:
+      'Engineered and optimized CNN architectures incorporating dilated convolutions and skip connections, trained against salamander neural datasets, and iterated on architecture choices experimentally.',
+    architecture:
+      'CNN with dilated convolutions for wider receptive fields · Skip connections stabilizing deep signal flow · Trained on salamander retinal spike data.',
+    results:
+      'Improved prediction correlation from 0.744 to 0.770 — closing 68% of the gap to the 0.780 theoretical performance ceiling.',
+    contributions: [
+      'Designed and optimized the CNN architecture',
+      'Implemented dilated convolution and skip-connection experiments',
+      'Ran the iteration loop that improved correlation 0.744 → 0.770',
+    ],
+    techStack: ['Python', 'PyTorch', 'CNN', 'NumPy'],
+    links: [],
+  },
+  {
+    id: 'research-diffusion',
+    title: 'Diffusion-Based Electric Field Prediction',
+    lab: 'Neural Lab — IIIT Delhi',
+    period: 'Aug 2026 — Present',
+    guide: 'Prof. Shamik Sarkar',
+    problem:
+      'Simulating 3D electric fields from peripheral nerve anatomy and magnetic coil configurations with EM solvers is slow. Can a learned model replace the simulation?',
+    approach:
+      'Developing a conditional diffusion model that predicts 3D electric fields directly from anatomy + coil configuration inputs, evaluated against EM-solver ground truth using field reconstruction error.',
+    architecture:
+      'Conditional diffusion model over 3D field volumes · Anatomy + coil-configuration conditioning · Field reconstruction error evaluation vs EM solver.',
+    results:
+      'Ongoing research — generated fields are being benchmarked against EM-solver ground truth.',
+    contributions: [
+      'Developing the conditional diffusion architecture',
+      'Building the evaluation harness against EM-solver outputs',
+    ],
+    techStack: ['Python', 'PyTorch', 'Diffusion Models'],
+    links: [],
+  },
+  {
+    id: 'research-age-cv',
+    title: 'CV Pipeline for Age Prediction',
+    lab: 'Neural Lab — IIIT Delhi',
+    period: 'Aug 2026 — Present',
+    guide: 'Prof. Gaurav Ahuja',
+    problem:
+      'Automated facial recognition needs a reliable age-signal pipeline that can scale beyond in-memory feature matching.',
+    approach:
+      'Building an end-to-end CV pipeline with YOLOv8 detection, OpenCV preprocessing, DeepFace and ArcFace embeddings, and FAISS vector similarity search for identity matching at scale.',
+    architecture:
+      'YOLOv8 face detection · OpenCV preprocessing · ArcFace embeddings with DeepFace · FAISS vector similarity search · PostgreSQL structured image storage.',
+    results:
+      'Ongoing — pipeline in active development.',
+    contributions: [
+      'Building the detection-to-embedding pipeline',
+      'Integrating FAISS similarity search and PostgreSQL storage',
+    ],
+    techStack: ['Python', 'YOLOv8', 'OpenCV', 'DeepFace', 'ArcFace', 'FAISS', 'PostgreSQL'],
+    links: [],
+  },
+];
+
+/* ---------- Concept notes (Agent Factory interactables — NOT projects) ---------- */
+
+export interface ConceptDoc {
+  id: string;
+  title: string;
+  note: string;
+  detail: string;
+  usedIn: string[];
+}
+
+export const conceptDocs: ConceptDoc[] = [
+  {
+    id: 'concept-langgraph',
+    title: 'LangGraph',
+    note: 'CONCEPT NOTE — NOT A PROJECT',
+    detail:
+      'The orchestration layer under my multi-agent systems. Agents as graph nodes, state passed between them, cycles where needed — how the Research Agent and Equity Research System delegate work.',
+    usedIn: ['Equity Research System', 'Research Agent'],
+  },
+  {
+    id: 'concept-rag',
+    title: 'RAG',
+    note: 'CONCEPT NOTE — NOT A PROJECT',
+    detail:
+      'Retrieval-augmented generation: ground model outputs in fetched documents. Used in the Equity Research System so every claim in a report can carry a citation instead of a hallucination.',
+    usedIn: ['Equity Research System'],
+  },
+  {
+    id: 'concept-mcp',
+    title: 'MCP',
+    note: 'CONCEPT NOTE — NOT A PROJECT',
+    detail:
+      'Model Context Protocol — a standard way to expose tools and data to agents. The Equity Research System uses it to plug agents into financial data sources cleanly.',
+    usedIn: ['Equity Research System'],
+  },
+  {
+    id: 'concept-orchestrator',
+    title: 'Orchestrator–Worker',
+    note: 'CONCEPT NOTE — NOT A PROJECT',
+    detail:
+      'A pattern where one planner agent decomposes a task and delegates to specialized workers. My Research Agent runs an orchestrator over retrieval, coding, and scripting agents.',
+    usedIn: ['Research Agent', 'Equity Research System'],
+  },
+  {
+    id: 'concept-eval',
+    title: 'Backtesting & Fact-Checking',
+    note: 'CONCEPT NOTE — NOT A PROJECT',
+    detail:
+      'Agents that grade other agents. Automated fact-checking, citation verification, bull-vs-bear analysis and historical backtesting are how the Equity Research System measures its own reliability.',
+    usedIn: ['Equity Research System'],
+  },
+];
+
+/* ---------- Secret dossier (hidden room behind the corrupted wall) ---------- */
+
+export const secretDoc = {
+  id: 'secret-first-commit',
+  title: 'THE FIRST COMMIT',
+  tagline: 'RESTRICTED — SIMULATION LAYER',
+  body: 'The corrupted wall finally flickers out. Behind it, a single terminal is still on. The screen reads:',
+  quote: 'git commit -m "first" — everyone starts somewhere.',
+  placeholder:
+    '[PLACEHOLDER FOR DANISH TO FILL IN: the story of your first real commit — the project, the mistake, what it taught you. Swap this text in src/data/portfolio.ts.]',
+  devJokes: [
+    'It works on my machine.',
+    'Works as intended. The intent changes weekly.',
+    '99 little bugs in the code, 99 little bugs. Patch one down, 127 bugs in the code.',
+    'A SQL query walks into a bar, approaches two tables, and asks: may I join you?',
+  ],
+};

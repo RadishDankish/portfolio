@@ -1,47 +1,43 @@
-# Digital Universe Portfolio
+# Danish.exe — Player One Portfolio
 
-A premium futuristic portfolio built with React, Tailwind CSS, and Framer Motion.
+A retro-arcade portfolio with an explorable pixel-art world: React 19 + TypeScript + Vite 7 + Tailwind CSS 4 + Framer Motion. No game framework — the Devverse is a custom canvas engine (`src/game/world/`) with React owning all UI.
 
-## Features
-
-- **Spiral Hero** — Orbiting navigation nodes with mouse-reactive movement
-- **Skill Galaxy** — Interactive orbital skills visualization
-- **Project Constellation** — Connected star map of projects
-- **Mission Log Resume** — Interactive timeline with PDF download
-- **AI Terminal** — Command-line interface with autocomplete & history
-- **Social Orb** — Floating 3D social link nodes
-
-## Getting Started
+## Run
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:5173
+npm run build      # production build → dist/
+npm run test:engine  # headless engine tests (movement, collision, interaction, gating)
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+## Structure
 
-## Customization
+- **Portfolio first**: Start → Character Select → Skill Tree → Quest Log (all projects) → Campaign → **Devverse (optional world)** → Debug Console → Continue
+- All content exists in the normal scrollable portfolio. The Devverse is a themed optional layer; nothing is locked behind playing it.
+- Deep links: `#/devverse`, `#/projects`, `#/terminal`, etc. (nav clicks update the hash)
 
-Edit `src/data/portfolio.ts` to update:
+## The Devverse
 
-- Personal info, about content, and taglines
-- Skills, projects, timeline, and social links
-- Video URL (YouTube embed or MP4 path)
-- Resume PDF path (`public/resume.pdf`)
+- Compact tilemap (64×46) with 5 zones: Neural Lab, Build District, Agent Factory, The Arcade, The Rooftop
+- WASD / arrow keys to move, `E` to interact, tap/click the map to walk there, virtual D-pad + `E` button on touch
+- AABB collision, zone discovery, fast travel, minimap, camera follow
+- Every interactable opens a dossier: projects (7), research (3), concept notes (5), info terminals, and a hidden secret room unlocked after discovering all 5 zones
+- Engine pauses when off-screen or when the tab is hidden; respects `prefers-reduced-motion`
 
-Place your resume PDF at `public/resume.pdf` for the download button to work.
+## Content
 
-## Build
+Everything lives in `src/data/portfolio.ts`:
 
-```bash
-npm run build
-npm run preview
-```
+- `projects` + `questDocs` — quests with dossier fields (problem, approach, architecture, contributions, results, links)
+- `researchDocs` — Neural Lab research dossiers (retina model, diffusion E-field, age CV pipeline)
+- `conceptDocs` — Agent Factory concept notes (labeled "CONCEPT NOTE — NOT A PROJECT")
+- `secretDoc` — hidden-room content (**contains a marked placeholder for you to fill in**)
+- `coins`, `achievements`, `worldZones` — collectibles and game state
+- `interactables` in `src/game/world/worldData.ts` — world objects and what they open
 
-## Tech Stack
+## Notes
 
-- React 19 + TypeScript
-- Vite 7
-- Tailwind CSS 4
-- Framer Motion
-- React Icons
+- Sound is **muted by default**; toggle in the HUD (`SOUND ON/OFF`)
+- Cabinet #3 and the secret dossier contain clearly marked placeholders awaiting real content
+- Engine logic is verified by `npm run test:engine`

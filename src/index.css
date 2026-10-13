@@ -1,15 +1,55 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-neon-blue: #00d4ff;
-  --color-neon-purple: #a855f7;
-  --color-neon-pink: #ec4899;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  /* Palette — Player One: cream cabinet, saturated neon */
+  --color-cream: #fff9f0;
+  --color-paper: #ffeed6;
+  --color-ink: #1a1035;
+  --color-ink-soft: #4a3f75;
+  --color-hot: #ff3e6c;
+  --color-blue: #2e5bff;
+  --color-coin: #ffd23f;
+  --color-lime: #3ddc97;
+  --color-grape: #7b2fff;
+  --color-sky: #4cc9f0;
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 * {
   box-sizing: border-box;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-grape);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-grape);
+  outline-offset: 2px;
+}
+
+/* Mobile touch ergonomics */
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile-safe viewport height (dynamic browser bars) */
+@supports (height: 100svh) {
+  .min-h-screen {
+    min-height: 100svh;
+  }
 }
 
 html {
@@ -18,77 +58,290 @@ html {
 
 body {
   margin: 0;
-  background: #000000;
-  color: #ffffff;
+  background: var(--color-cream);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgba(0, 212, 255, 0.3);
-  color: #fff;
+  background: var(--color-coin);
+  color: var(--color-ink);
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #000;
+  background: var(--color-paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #00d4ff, #a855f7);
-  border-radius: 3px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-paper);
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* ============ Arcade primitives ============ */
+
+/* Chunky 3px border + hard offset shadow (cabinet art style) */
+.pixel-border {
+  border: 3px solid var(--color-ink);
+  box-shadow: 6px 6px 0 var(--color-ink);
 }
 
-.glow-blue {
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4), 0 0 60px rgba(0, 212, 255, 0.1);
+.pixel-border-sm {
+  border: 3px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
 }
 
-.glow-purple {
-  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4), 0 0 60px rgba(168, 85, 247, 0.1);
+/* Card that presses down when clicked */
+.pixel-card {
+  border: 3px solid var(--color-ink);
+  box-shadow: 6px 6px 0 var(--color-ink);
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #00d4ff 50%, #a855f7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.pixel-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--color-ink);
 }
 
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-  animation: gridMove 20s linear infinite;
+.pixel-card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--color-ink);
 }
 
-@keyframes gridMove {
-  0% {
-    background-position: 0 0;
+/* HUD corner brackets */
+.hud-frame {
+  position: relative;
+}
+
+.hud-frame::before,
+.hud-frame::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--color-ink);
+  pointer-events: none;
+}
+
+.hud-frame::before {
+  top: -3px;
+  left: -3px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.hud-frame::after {
+  bottom: -3px;
+  right: -3px;
+  border-left: none;
+  border-top: none;
+}
+
+/* CRT scanlines overlay */
+.scanlines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(26, 16, 53, 0.05) 0px,
+    rgba(26, 16, 53, 0.05) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Halftone comic dots */
+.halftone {
+  background-image: radial-gradient(rgba(26, 16, 53, 0.12) 1.2px, transparent 1.2px);
+  background-size: 12px 12px;
+}
+
+.halftone-strong {
+  background-image: radial-gradient(rgba(26, 16, 53, 0.2) 2px, transparent 2px);
+  background-size: 10px 10px;
+}
+
+/* Diagonal comic stripes (like pause menu bg) */
+.stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(26, 16, 53, 0.06) 0px,
+    rgba(26, 16, 53, 0.06) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* ============ Animations ============ */
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
   }
+  50%,
   100% {
-    background-position: 60px 60px;
+    opacity: 0;
   }
 }
 
-@keyframes pulse-glow {
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes float-sprite {
   0%,
   100% {
-    opacity: 0.6;
+    transform: translateY(0px);
   }
   50% {
+    transform: translateY(-12px);
+  }
+}
+
+.float-sprite {
+  animation: float-sprite 3s ease-in-out infinite;
+}
+
+@keyframes coin-spin {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.15);
+  }
+}
+
+.coin-spin {
+  animation: coin-spin 1.2s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
     opacity: 1;
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.35s steps(4) forwards;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 18s linear infinite;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-3px, 1px);
+  }
+  50% {
+    transform: translate(3px, -1px);
+  }
+  75% {
+    transform: translate(-2px, -2px);
+  }
+}
+
+.shake {
+  animation: shake 0.3s steps(2) 2;
+}
+
+@keyframes level-up {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.08);
+    filter: brightness(1.4);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.level-up {
+  animation: level-up 0.6s steps(4) 2;
+}
+
+/* GOD MODE — Konami code easter egg */
+.god-mode {
+  animation: godCycle 6s linear infinite;
+}
+
+@keyframes godCycle {
+  0% { filter: hue-rotate(0deg) saturate(1.3); }
+  100% { filter: hue-rotate(360deg) saturate(1.3); }
+}
+
+/* Pixel text rendering for Press Start 2P */
+.font-pixel {
+  font-family: var(--font-pixel);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+/* XP bar fill */
+.xp-fill {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-lime) 0px,
+    var(--color-lime) 8px,
+    transparent 8px,
+    transparent 11px
+  );
+  transition: width 0.25s steps(8);
+}
+
+/* Scanline flicker on hero CRT */
+.crt-flicker {
+  animation: crtFlicker 4s infinite;
+}
+
+@keyframes crtFlicker {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  92% {
+    opacity: 0.9;
+  }
+  93% {
+    opacity: 0.6;
+  }
+  94% {
+    opacity: 0.95;
   }
 }
 

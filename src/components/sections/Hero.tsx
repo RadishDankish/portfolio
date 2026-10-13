@@ -1,203 +1,167 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { personalInfo, spiralNodes } from '../../data/portfolio';
-import { useTypewriter, useMousePosition, useMediaQuery } from '../../hooks/useScrollSpy';
+import { motion } from 'framer-motion';
+import { personalInfo } from '../../data/portfolio';
+import { useGame } from '../../game/GameContext';
+import { sound } from '../../game/sounds';
 import { scrollToSection } from '../../utils/helpers';
+import { useTypewriter } from '../../hooks/useScrollSpy';
+
+export function PixelHeart({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 8 7" className={className} aria-hidden="true" shapeRendering="crispEdges">
+      <path
+        fill="#FF3E6C"
+        stroke="#1A1035"
+        strokeWidth="0.5"
+        d="M1 1h2v1h1V1h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V2h1z"
+      />
+    </svg>
+  );
+}
+
+const HIGH_SCORES = [
+  { rank: '1ST', name: 'DANISH', score: '999900' },
+  { rank: '2ND', name: 'CPU', score: '001250' },
+  { rank: '3RD', name: 'BUG', score: '000010' },
+];
 
 export default function Hero() {
   const typewriterText = useTypewriter(personalInfo.taglines);
-  const mouse = useMousePosition();
-  const isMobile = useMediaQuery('(max-width: 768px)');
-  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
-
-  const centerX = typeof window !== 'undefined' ? window.innerWidth / 2 : 0;
-  const centerY = typeof window !== 'undefined' ? window.innerHeight / 2 : 0;
-  const mouseOffsetX = isMobile ? 0 : (mouse.x - centerX) * 0.015;
-  const mouseOffsetY = isMobile ? 0 : (mouse.y - centerY) * 0.015;
+  const { coinsCollected } = useGame();
 
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-24 pb-16"
-      aria-label="Hero section"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 pt-28 pb-20"
+      aria-label="Attract mode — hero"
     >
-      <motion.div
-        className="relative z-0 flex items-center justify-center"
-        style={{ x: mouseOffsetX, y: mouseOffsetY }}
-      >
-        <Spiral
-          hoveredNode={hoveredNode}
-          onHoverNode={setHoveredNode}
-          isMobile={isMobile}
-        />
-      </motion.div>
-
-      <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center text-center">
+      <div className="relative z-10 flex w-full max-w-6xl flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-between">
+        {/* Left: high score cabinet */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.9, duration: 0.5 }}
+          className="hidden lg:block"
+        >
+          <div className="pixel-card rotate-[-2deg] bg-paper p-5">
+            <p className="font-pixel mb-3 text-[10px] text-hot">HIGH SCORES</p>
+            <table className="font-mono text-xs">
+              <tbody>
+                {HIGH_SCORES.map((row) => (
+                  <tr key={row.rank} className="border-b-2 border-ink/10 last:border-0">
+                    <td className="py-1.5 pr-4 text-ink-soft">{row.rank}</td>
+                    <td className="py-1.5 pr-4 font-bold text-ink">{row.name}</td>
+                    <td className="py-1.5 text-ink tabular-nums">{row.score}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </motion.div>
+
+        {/* Center: attract screen */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="relative max-w-xl rounded-3xl px-6 py-8"
-          style={{
-            background: 'radial-gradient(ellipse 90% 80% at 50% 50%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, transparent 100%)',
-          }}
+          transition={{ duration: 0.6 }}
+          className="w-full max-w-xl"
         >
-          <p className="mb-2 text-sm font-medium tracking-[0.3em] text-gray-500 uppercase">
-            Welcome
-          </p>
-          <h1 className="mb-3 text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
-            <span className="text-gradient">{personalInfo.fullName}</span>
-          </h1>
-          <p className="mb-4 text-lg text-gray-400 md:text-xl">{personalInfo.role}</p>
-          <div className="flex h-8 items-center justify-center gap-1 font-mono text-base text-neon-blue md:text-lg">
-            <span aria-hidden="true">&gt;</span>
-            <span>{typewriterText}</span>
-            <motion.span
-              animate={{ opacity: [1, 0] }}
-              transition={{ duration: 0.8, repeat: Infinity }}
-              className="inline-block h-5 w-0.5 bg-neon-blue"
-              aria-hidden="true"
-            />
-          </div>
-        </motion.div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="flex flex-col items-center gap-2 text-gray-500"
-        >
-          <span className="text-xs tracking-widest uppercase">Scroll to explore</span>
-          <div className="h-8 w-5 rounded-full border border-gray-600 p-1">
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="mx-auto h-2 w-1 rounded-full bg-neon-blue"
-            />
-          </div>
-        </motion.div>
-      </motion.div>
-    </section>
-  );
-}
-
-interface SpiralProps {
-  hoveredNode: string | null;
-  onHoverNode: (id: string | null) => void;
-  isMobile: boolean;
-}
-
-function Spiral({ hoveredNode, onHoverNode, isMobile }: SpiralProps) {
-  const isLarge = useMediaQuery('(min-width: 1024px)');
-  const radius = isMobile ? 200 : isLarge ? 340 : 280;
-  const containerSize = radius * 2 + 160;
-
-  return (
-    <div
-      className="relative z-0"
-      style={{ width: containerSize, height: containerSize }}
-    >
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-        className="absolute inset-0"
-      >
-        <div
-          className="absolute inset-0 rounded-full border border-neon-blue/10"
-          style={{
-            boxShadow: '0 0 80px rgba(0, 212, 255, 0.15), inset 0 0 80px rgba(168, 85, 247, 0.05)',
-          }}
-        />
-        <div
-          className="absolute rounded-full border border-dashed border-neon-purple/20"
-          style={{
-            inset: '15%',
-          }}
-        />
-        <div
-          className="absolute rounded-full border border-neon-blue/5"
-          style={{
-            inset: '30%',
-          }}
-        />
-
-        {spiralNodes.map((node) => {
-          const angle = (node.angle * Math.PI) / 180;
-          const x = Math.cos(angle) * radius;
-          const y = Math.sin(angle) * radius;
-          const isHovered = hoveredNode === node.id;
-
-          return (
-            <div
-              key={node.id}
-              className="absolute top-1/2 left-1/2"
-              style={{ transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))` }}
-            >
-              <motion.div animate={{ rotate: -360 }} transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}>
-              <motion.button
-                onClick={() => scrollToSection(node.section)}
-                onMouseEnter={() => onHoverNode(node.id)}
-                onMouseLeave={() => onHoverNode(null)}
-                onFocus={() => onHoverNode(node.id)}
-                onBlur={() => onHoverNode(null)}
-                animate={{
-                  scale: isHovered ? 1.25 : 1,
-                }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                className="group relative flex cursor-pointer flex-col items-center"
-                aria-label={`Navigate to ${node.label}`}
-              >
-                <motion.div
-                  animate={{
-                    boxShadow: isHovered
-                      ? '0 0 30px rgba(0, 212, 255, 0.6), 0 0 60px rgba(168, 85, 247, 0.3)'
-                      : '0 0 15px rgba(0, 212, 255, 0.2)',
-                  }}
-                  className="glass flex h-12 min-w-12 items-center justify-center rounded-xl px-2 md:h-14 md:min-w-14"
-                >
-                  <span className="text-[10px] font-semibold text-white md:text-xs">{node.shortLabel}</span>
-                </motion.div>
-
-                <AnimatePresence>
-                  {isHovered && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 5, scale: 0.9 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 5, scale: 0.9 }}
-                      className="glass absolute -bottom-14 z-20 w-44 rounded-lg px-3 py-2 text-center"
-                    >
-                      <p className="text-xs font-medium text-white">{node.label}</p>
-                      <p className="mt-0.5 text-[10px] text-gray-400">{node.preview}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.button>
-              </motion.div>
+          <div className="pixel-border scanlines relative bg-cream p-8 md:p-10">
+            {/* corner HUD */}
+            <div className="absolute -top-3 left-4 bg-cream px-2 font-pixel text-[8px] text-ink-soft">
+              ATTRACT MODE — 2026
             </div>
-          );
-        })}
-      </motion.div>
+            <div className="absolute -top-3 right-4 bg-cream px-2">
+              <div className="flex gap-1">
+                <PixelHeart className="h-4 w-4" />
+                <PixelHeart className="h-4 w-4" />
+                <PixelHeart className="h-4 w-4" />
+              </div>
+            </div>
 
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div className="text-center">
+              <p className="font-pixel mb-4 text-[10px] text-hot blink">PLAYER ONE</p>
+              <h1 className="font-pixel text-xl leading-relaxed text-ink md:text-3xl" style={{ textShadow: '4px 4px 0 var(--color-coin)' }}>
+                {personalInfo.name.toUpperCase()}
+              </h1>
+              <p className="font-pixel mt-2 text-[10px] text-ink-soft md:text-xs">
+                {personalInfo.fullName.toUpperCase()}
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                <span className="pixel-border-sm bg-grape px-2 py-1 font-pixel text-[8px] text-cream">
+                  CLASS: {personalInfo.class}
+                </span>
+                <span className="pixel-border-sm bg-paper px-2 py-1 font-pixel text-[8px] text-ink">
+                  DIFFICULTY {'★'.repeat(personalInfo.difficulty)}
+                  {'☆'.repeat(5 - personalInfo.difficulty)}
+                </span>
+              </div>
+
+              <div className="pixel-border-sm mt-6 bg-ink px-4 py-3">
+                <div className="flex h-6 items-center justify-center gap-1.5 font-mono text-sm text-lime md:text-base">
+                  <span aria-hidden="true">&gt;</span>
+                  <span className="min-w-0 truncate">{typewriterText}</span>
+                  <span className="inline-block h-4 w-2 bg-lime blink" aria-hidden="true" />
+                </div>
+              </div>
+
+              <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <button
+                  onClick={() => { sound.play('start'); scrollToSection('about'); }}
+                  className="pixel-border bg-hot px-5 py-3 font-pixel text-[10px] text-cream transition-transform hover:-translate-y-1 active:translate-y-0.5"
+                >
+                  PRESS START ▼
+                </button>
+                <button
+                  onClick={() => { sound.play('click'); scrollToSection('projects'); }}
+                  className="pixel-border bg-coin px-5 py-3 font-pixel text-[10px] text-ink transition-transform hover:-translate-y-1 active:translate-y-0.5"
+                >
+                  VIEW QUESTS
+                </button>
+              </div>
+
+              <p className="mt-6 font-mono text-[11px] text-ink-soft">
+                {coinsCollected.length} COIN(S) FOUND · {personalInfo.location.toUpperCase()}
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Right: floating sprite decorations */}
         <motion.div
-          animate={{
-            boxShadow: [
-              '0 0 40px rgba(0, 212, 255, 0.3)',
-              '0 0 60px rgba(168, 85, 247, 0.4)',
-              '0 0 40px rgba(0, 212, 255, 0.3)',
-            ],
-          }}
-          transition={{ duration: 4, repeat: Infinity }}
-          className="h-4 w-4 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple"
-        />
+          initial={{ opacity: 0, x: 30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 1.1, duration: 0.5 }}
+          className="hidden items-center gap-6 lg:flex"
+        >
+          <div className="flex flex-col items-center gap-4">
+            <div className="float-sprite pixel-border-sm flex h-16 w-16 items-center justify-center bg-blue font-pixel text-lg text-cream">
+              AI
+            </div>
+            <div className="float-sprite pixel-border-sm flex h-14 w-14 items-center justify-center bg-lime font-pixel text-sm text-ink" style={{ animationDelay: '1s' }}>
+              JS
+            </div>
+            <div className="float-sprite pixel-border-sm flex h-16 w-16 items-center justify-center bg-grape font-pixel text-[11px] text-cream" style={{ animationDelay: '2s' }}>
+              ML
+            </div>
+          </div>
+        </motion.div>
       </div>
-    </div>
+
+      {/* Bottom marquee */}
+      <div className="absolute bottom-0 left-0 w-full overflow-hidden border-y-[3px] border-ink bg-ink py-2">
+        <div className="marquee-track flex w-max gap-8 whitespace-nowrap font-pixel text-[9px] text-coin">
+          {Array.from({ length: 2 }).map((_, i) => (
+            <span key={i} className="flex gap-8">
+              <span>★ HIGH SCORE 999900 — DANISH.EXE</span>
+              <span>◆ FULL STACK + AI ENGINEER</span>
+              <span>▶ INSERT COIN TO CONTINUE</span>
+              <span>✦ NASHIK, MAHARASHTRA</span>
+              <span>◆ POWERED BY CAFFEINE</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

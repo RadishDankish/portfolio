@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:engine": "node -e \"const e=require('esbuild'); e.buildSync({entryPoints:['scripts/test-engine.ts'],bundle:true,platform:'node',format:'cjs',outfile:'scripts/test-engine.cjs',logLevel:'error'})\" && node scripts/test-engine.cjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
