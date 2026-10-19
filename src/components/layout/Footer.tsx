@@ -1,4 +1,4 @@
-import { personalInfo } from '../../data/portfolio';
+import { siteConfig } from '../../data/portfolio';
 import { useGame } from '../../game/GameContext';
 import { sound } from '../../game/sounds';
 
@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="marquee-track flex w-max gap-8 whitespace-nowrap font-pixel text-[8px] text-cream/60">
           {Array.from({ length: 2 }).map((_, i) => (
             <span key={i} className="flex gap-8">
-              <span>© 2026 {personalInfo.name.toUpperCase()}.EXE</span>
+              <span>© 2026 {siteConfig.exeName}</span>
               <span>◆ BUILT WITH REACT, TAILWIND & TOO MUCH CAFFEINE</span>
               <span>▶ PSST: TRY THE KONAMI CODE</span>
               <span>◆ NO CONTROLLER REQUIRED</span>

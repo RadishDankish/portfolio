@@ -57,6 +57,17 @@ export interface Achievement {
   glyph: string;
 }
 
+/* ================= Site identity =================
+   Rebrand the whole site from here — every screen reads these values.
+   exeName  → boot screen, footer marquee, anywhere the ".exe" branding shows
+   title    → browser tab / document title
+   version  → build string shown on the boot screen                       */
+export const siteConfig = {
+  exeName: 'Danish',
+  title: 'Danish Ansari',
+  version: 'v3.2',
+};
+
 export const personalInfo = {
   name: 'Danish',
   fullName: 'Danish Nazib Ansari',
@@ -70,7 +81,7 @@ export const personalInfo = {
     'AI Engineer',
     'Machine Nerd',
   ],
-  email: ['danishansari27032005@gmail.com','danish23184@iiitd.ac.in'],
+  email: ['danishansari27032005@gmail.com', 'danish23184@iiitd.ac.in'],
   location: 'Nashik, Maharashtra',
   resumeUrl: '/resume.pdf',
   stats: [
@@ -632,6 +643,37 @@ export const projects: Quest[] = [
     ],
     xp: 350,
   },
+  {
+    id: 'pdf-reader-agent',
+    title: 'PDF Reader Agent',
+    summary: 'Local-first RAG chatbot that chats with your PDF, Markdown and Text files — with cited answers.',
+    description:
+      'Built a local-first RAG chatbot that natively ingests PDF, Markdown and Text files and answers questions about them with citations. Documents are split at heading boundaries, embedded locally with ONNX MiniLM into a persistent ChromaDB vector store, and retrieved with top-k vector search before a free-tier LLM streams a grounded answer back.',
+    features: [
+      'Native PDF parsing via PyMuPDF and Docling',
+      'Dual interface: Streamlit web UI + Rich terminal CLI with live Markdown streaming',
+      'Source transparency — every answer cites the exact chunks it was grounded on',
+      'Local embeddings in a persistent vector store — free, private and offline',
+      'Automatic failover across free-tier models when one rate-limits or retires',
+    ],
+    techStack: ['Python', 'ChromaDB', 'ONNX MiniLM', 'OpenRouter', 'Rich', 'Docling'],
+    github: 'https://github.com/RadishDankish/pdf_reader_agent',
+    live: '',
+    image: '/img/quest-pdf-reader.svg',
+    difficulty: 4,
+    boss: {
+      title: 'BOSS: The Paper Cut',
+      description:
+        'PDFs are hostile to ingestion — tables, columns and fonts all fight the parser. Making sure nothing important got cut out of the document was the whole fight.',
+    },
+    learnings: [
+      'Designed a full RAG pipeline — parse, chunk, embed, retrieve and ground the answer with citations',
+      'Implemented heading-aware chunking for Markdown and PDF so retrieved chunks stay semantically intact',
+      'Built a model failover chain that swaps providers only before any tokens are streamed',
+      'Gained practical experience with ChromaDB HNSW, ONNX embeddings, SSE streaming and Rich live rendering',
+    ],
+    xp: 450,
+  },
 ];
 
 export const timeline: TimelineItem[] = [
@@ -941,7 +983,7 @@ export const questDocs: Record<string, QuestDoc> = {
       'Designed the preprocessing and tokenization pipeline',
       'Tuned and evaluated sequence generation quality',
     ],
-    links: [{ label: 'GitHub', url: 'https://github.com/RadishDankish/LATEX_OCR', kind: 'github' }],
+    links: [],
   },
   'dengue-drug-efficacy-predictor': {
     problem:
@@ -972,7 +1014,7 @@ export const questDocs: Record<string, QuestDoc> = {
       'Trained the CNN from scratch on the leaf dataset',
       'Built the Flask API and interaction frontend',
     ],
-    links: [{ label: 'GitHub', url: 'https://github.com/RadishDankish/plant_disease_predictor', kind: 'github' }],
+    links: [],
   },
   'angry-birds-clone': {
     problem:
@@ -986,7 +1028,25 @@ export const questDocs: Record<string, QuestDoc> = {
       'Implemented slingshot physics with trajectory prediction',
       'Built collision response and cascading destruction',
     ],
-    links: [{ label: 'GitHub', url: 'https://github.com/IIItd-stu/angrybirds/', kind: 'github' }],
+    links: [],
+  },
+  'pdf-reader-agent': {
+    problem:
+      'LLMs don\'t know my private documents. Pasting a whole paper into every prompt wastes tokens, blows past context limits on free tiers, and produces answers with no citations. I wanted a system that embeds once, retrieves only the relevant slices per question, and shows its sources.',
+    approach:
+      'Built a local-first RAG pipeline: parse and chunk once at ingestion, embed locally into a persistent vector store, then retrieve the top-k chunks per question and ground the answer in them. Shipped it as both a terminal CLI and a web UI over the same backend, with automatic failover so a dead free model never kills the session.',
+    architecture:
+      'ChromaDB with an ONNX MiniLM embedding function and HNSW index · PyMuPDF and Docling for PDF parsing with font-based heading detection · Heading-aware chunking with 150-char overlap · OpenRouter streaming client with model failover · Rich CLI and Streamlit web UI over one shared agent.',
+    results:
+      'Answers come back with citations that map to exact document chunks, and retrieval stays entirely local — only the final prompt leaves the machine.',
+    contributions: [
+      'Designed the end-to-end RAG pipeline — ingestion, retrieval, grounded generation and citations',
+      'Built heading-aware chunking for Markdown and PDF so retrieved chunks stay semantically intact',
+      'Implemented model failover with a retry classification and an emitted-token guard',
+      'Solved Windows console encoding failures by reconfiguring stdout to UTF-8 at startup',
+      'Shipped both a streaming Rich CLI and a zero-frontend-code Streamlit web UI',
+    ],
+    links: [],
   },
 };
 

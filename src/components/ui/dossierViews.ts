@@ -75,7 +75,14 @@ export function questView(quest: Quest): Extract<DocView, { kind: 'quest' }> {
   const links: DossierLink[] = [];
   if (quest.github) links.push({ label: 'GitHub', url: quest.github, kind: 'github' });
   if (quest.live) links.push({ label: 'Live demo', url: quest.live, kind: 'live' });
-  for (const l of doc?.links ?? []) links.push(l);
+  // Merge dossier links, skipping any URL already listed above (a quest's
+  // `github` field and its dossier link are usually the same repo).
+  const seen = new Set(links.map((l) => l.url));
+  for (const l of doc?.links ?? []) {
+    if (seen.has(l.url)) continue;
+    seen.add(l.url);
+    links.push(l);
+  }
   return {
     kind: 'quest',
     id: quest.id,

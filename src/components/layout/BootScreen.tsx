@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { sound } from '../../game/sounds';
+import { siteConfig } from '../../data/portfolio';
 
 const BOOT_LINES = [
-  'DANISH.EXE v2.0 — PLAYER ONE SYSTEM',
+  `${siteConfig.exeName} ${siteConfig.version} — PLAYER ONE SYSTEM`,
   'LOADING SPRITES ............ OK',
   'LOADING SOUND CHIP .......... OK',
   'CALIBRATING XP ENGINES ...... OK',
