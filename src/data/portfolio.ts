@@ -70,7 +70,7 @@ export const personalInfo = {
     'AI Engineer',
     'Machine Nerd',
   ],
-  email: ['danishansari27032005@gmail.com'],
+  email: ['danishansari27032005@gmail.com','danish23184@iiitd.ac.in'],
   location: 'Nashik, Maharashtra',
   resumeUrl: '/resume.pdf',
   stats: [
@@ -92,7 +92,6 @@ export const personalInfo = {
       'Agentic AI',
       'Gen AI',
       'Large Language Models',
-      'Fitness Nerd',
     ],
     goals:
       'To push the boundaries of what is possible when AI meets exceptional user experience - building tools that feel magical yet remain accessible to everyone. The ultimate goal is to achieve a state of perpetual learning.',
@@ -142,7 +141,7 @@ export const skills: SkillNode[] = [
     years: 2,
     color: '#4CC9F0',
     requires: ['htmlcss'],
-    projects: ['Portfolio Website', 'Design System'],
+    projects: ['Portfolio Website'],
   },
   {
     id: 'nodejs',
@@ -252,7 +251,7 @@ export const skills: SkillNode[] = [
     years: 2,
     color: '#FF3E6C',
     requires: ['python', 'numpy_pandas'],
-    projects: ['Image to LaTeX OCR', 'Diffusion E-Field Model'],
+    projects: ['Image to LaTeX OCR', 'Diffusion E-Field Model', 'Retina Model'],
   },
   {
     id: 'cnn',
@@ -307,7 +306,7 @@ export const skills: SkillNode[] = [
     years: 1,
     color: '#4A3F75',
     requires: ['pytorch'],
-    projects: ['Diffusion E-Field Model'],
+    projects: [],
   },
 
   // GEN / AGENTIC AI
@@ -320,7 +319,7 @@ export const skills: SkillNode[] = [
     years: 1,
     color: '#3DDC97',
     requires: ['python'],
-    projects: ['Research Agent'],
+    projects: [],
   },
   {
     id: 'langgraph',
@@ -415,7 +414,7 @@ export const projects: Quest[] = [
   {
     id: 'portfolio-website',
     title: 'Portfolio Website',
-    summary: 'This site — a playable portfolio built with React, TypeScript and a custom canvas game engine.',
+    summary: 'This site - a playable portfolio built with React, TypeScript and a custom canvas game engine.',
     description:
       'Built my portfolio as a playable site instead of a static page: the resume lives in scrollable arcade sections, layered with XP, hidden coins, quests, achievements and a skill tree wired by prerequisites. The optional Devverse world, the debug console and every collectible are extras — nothing is locked behind playing.',
     features: [
@@ -426,19 +425,17 @@ export const projects: Quest[] = [
       'Keyboard support, reduced-motion handling and per-section deep links',
     ],
     techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion'],
-    github: '',
+    github: 'https://github.com/RadishDankish/portfolio',
     live: 'https://dankishradish.vercel.app',
     image: '/img/quest-portfolio.svg',
     difficulty: 4,
     boss: {
       title: 'BOSS: The Engagement Grind',
       description:
-        'Kept the game layer fun without turning the resume into a toy — every section reads straight through whether or not you collect a single coin.',
+        'Kept the game layer fun without turning the resume into a toy',
     },
     learnings: [
       'Centralised game state in a React context so unlocks, XP and achievements stay consistent across every section',
-      'Wrote a tilemap engine with AABB collision, zone gating and a pause-when-offscreen render loop',
-      'Tuned motion and sound so the arcade tone survives on a phone',
     ],
     xp: 500,
   },
