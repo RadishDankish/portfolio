@@ -46,7 +46,7 @@ export default function CharacterSelect() {
         level={navLinks[1].level}
         codename={navLinks[1].codename}
         title="CHARACTER SELECT"
-        subtitle="Choose your fighter. Stats below are final."
+        subtitle="Choose your fighter."
       />
 
       <div className="grid w-full max-w-5xl gap-8 lg:grid-cols-[320px_1fr]">

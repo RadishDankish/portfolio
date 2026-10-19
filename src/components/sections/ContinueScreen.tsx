@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaEnvelope, FaArrowUp } from 'react-icons/fa';
 import { navLinks, personalInfo, socialLinks, coins } from '../../data/portfolio';
@@ -16,24 +16,9 @@ const ICONS: Record<string, typeof FaGithub> = {
   email: FaEnvelope,
 };
 
-function useCountdown(active: boolean) {
-  const [n, setN] = useState(9);
-  useEffect(() => {
-    if (!active) return;
-    if (n < 0) {
-      setN(9);
-      return;
-    }
-    const t = setTimeout(() => setN((v) => v - 1), 900);
-    return () => clearTimeout(t);
-  }, [n, active]);
-  return n;
-}
-
 export default function ContinueScreen() {
   const { coinsCollected, pushToast } = useGame();
   const [copied, setCopied] = useState(false);
-  const countdown = useCountdown(true);
 
   const copyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email[0]).then(() => {
@@ -67,9 +52,6 @@ export default function ContinueScreen() {
         </div>
 
         <p className="font-pixel text-2xl text-cream blink md:text-4xl">CONTINUE?</p>
-        <p className="font-pixel mt-4 text-5xl text-coin md:text-7xl" aria-hidden="true">
-          {countdown < 0 ? 9 : countdown}
-        </p>
 
         <div className="mt-8 border-t-2 border-dashed border-cream/25 pt-6">
           <p className="font-pixel text-[8px] text-sky">INSERT COIN TO CONTACT</p>

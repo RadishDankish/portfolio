@@ -1,6 +1,18 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { motion } from 'framer-motion';
-import { navLinks, personalInfo, projects, skills, socialLinks, terminalCommands } from '../../data/portfolio';
+import {
+  achievements,
+  coins,
+  navLinks,
+  personalInfo,
+  projects,
+  skills,
+  socialLinks,
+  terminalAliases,
+  terminalCommands,
+  timeline,
+  worldZones,
+} from '../../data/portfolio';
 import { useGame } from '../../game/GameContext';
 import { sound } from '../../game/sounds';
 import SectionHeader from '../ui/SectionHeader';
@@ -11,62 +23,203 @@ interface Line {
   type: 'input' | 'output' | 'system' | 'error';
 }
 
+/** Everything the console is allowed to report about the current playthrough. */
+interface TerminalState {
+  level: number;
+  levelCodename: string;
+  score: number;
+  skillsUnlocked: number;
+  questsOpened: number;
+  coinsCollected: number;
+  zonesDiscovered: number;
+  unlockedAchievements: string[];
+}
+
 const BANNER = `
- ██████╗ ███████╗██████╗ ██╗   ██╗ ██████╗ 
- ██╔══██╗██╔════╝██╔══██╗██║   ██║██╔════╝ 
- ██║  ██║█████╗  ██████╔╝██║   ██║██║  ███╗
- ██║  ██║██╔══╝  ██╔══██╗╚██╗ ██╔╝██║   ██║
- ██████╔╝███████╗██████╔╝ ╚████╔╝ ╚██████╔╝
- ╚═════╝ ╚══════╝╚═════╝   ╚═══╝   ╚═════╝ 
+  ██████╗ ███████╗██████╗ ██╗   ██╗ ██████╗ 
+  ██╔══██╗██╔════╝██╔══██╗██║   ██║██╔════╝ 
+  ██║  ██║█████╗  ██████╔╝██║   ██║██║  ███╗
+  ██║  ██║██╔══╝  ██╔══██╗╚██╗ ██╔╝██║   ██║
+  ██████╔╝███████╗██████╔╝ ╚████╔╝ ╚██████╔╝
+  ╚═════╝ ╚══════╝╚═════╝   ╚═══╝   ╚═════╝ 
         PLAYER ONE DEBUG CONSOLE v2.0
 `;
 
-function runCommand(cmd: string): { text: string; type: Line['type'] }[] {
-  const c = cmd.trim().toLowerCase();
+const HELP: [string, string][] = [
+  ['about', 'who I am and what I work on'],
+  ['skills', 'every skill node with its level'],
+  ['stack', 'technologies used across the quests'],
+  ['projects', 'all quests, XP and tech'],
+  ['timeline', 'education, research and roles'],
+  ['stats', 'your progress through this site'],
+  ['achievements', 'trophies and how to earn them'],
+  ['resume', 'where the save file lives'],
+  ['contact', 'email, site and socials'],
+  ['clear', 'wipe the log'],
+];
+
+const pad = (s: string, n: number) => s.padEnd(n, ' ');
+
+function wrap(text: string, width = 66): string[] {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    if (!line) line = word;
+    else if ((line + ' ' + word).length <= width) line += ' ' + word;
+    else {
+      lines.push(line);
+      line = word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function chunk(items: string[], perLine = 4, indent = '  '): string[] {
+  const lines: string[] = [];
+  for (let i = 0; i < items.length; i += perLine) {
+    lines.push(indent + items.slice(i, i + perLine).join(' · '));
+  }
+  return lines;
+}
+
+function levenshtein(a: string, b: string): number {
+  const row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return row[b.length];
+}
+
+function closest(cmd: string): string | null {
+  const candidates = [...terminalCommands, ...Object.keys(terminalAliases)];
+  const best = candidates
+    .map((c) => ({ c, d: levenshtein(cmd, c) }))
+    .sort((x, y) => x.d - y.d)[0];
+  return best && best.d <= 3 ? best.c : null;
+}
+
+type Result = { text: string; type: Line['type'] };
+const out = (text: string): Result[] => [{ text, type: 'output' }];
+const sys = (text: string): Result[] => [{ text, type: 'system' }];
+
+function runCommand(raw: string, state: TerminalState): Result[] {
+  const c = terminalAliases[raw] ?? raw;
+
+  if (c === 'sudo hire me') {
+    return [
+      ...sys('ACCESS GRANTED.'),
+      ...sys('ACHIEVEMENT UNLOCKED: OFFER ACCEPTED (05/2026)'),
+    ];
+  }
+
   switch (c) {
     case 'help':
-      return [{ text: 'AVAILABLE COMMANDS: ' + terminalCommands.join(' · '), type: 'output' }];
-    case 'whoami':
       return [
-        { text: `${personalInfo.fullName} — ${personalInfo.class}`, type: 'output' },
-        { text: `${personalInfo.role} · ${personalInfo.location}`, type: 'output' },
+        ...out('COMMANDS'),
+        ...out(HELP.map(([name, desc]) => `  ${pad(name, 14)}${desc}`).join('\n')),
+        ...out(''),
+        ...sys(`ALIASES: ${Object.keys(terminalAliases).join(', ')}`),
+        ...sys('SOME COMMANDS ARE NOT IN THIS LIST.'),
+      ];
+    case 'about':
+      return [
+        ...out(`${personalInfo.fullName} — ${personalInfo.class}`),
+        ...out(`${personalInfo.role} · ${personalInfo.location}`),
+        ...out(personalInfo.taglines.join(' · ')),
+        ...out(''),
+        ...out(wrap(personalInfo.about.experience).join('\n')),
       ];
     case 'skills':
       return [
-        { text: skills.map((s) => `${s.name} (LV ${s.level})`).join(' · '), type: 'output' },
+        ...out(`SKILL TREE — ${skills.length} NODES`),
+        ...out(skills.map((s) => `  ${pad(s.name, 24)}${String(s.level).padStart(3)}   ${s.years}y`).join('\n')),
+      ];
+    case 'stack':
+      return [
+        ...out(`TECH STACK — ${projects.length} QUESTS`),
+        ...out(chunk([...new Set(projects.flatMap((p) => p.techStack))].sort(), 4).join('\n')),
       ];
     case 'projects':
       return [
-        ...projects.map((p) => ({
-          text: `[+${p.xp} XP] ${p.title} [${p.techStack.join('/')}]`,
-          type: 'output' as const,
-        })),
-        { text: `${projects.length} QUESTS CLEARED.`, type: 'system' },
+        ...out(`QUESTS — ${projects.length} AVAILABLE`),
+        ...out(projects.map((p) => `  [+${p.xp} XP] ${pad(p.title, 34)}${p.techStack.join('/')}`).join('\n')),
+        ...sys('NOTHING IS LOCKED. EVERY DOSSIER IS OPEN.'),
+      ];
+    case 'timeline':
+      return [
+        ...out('CAMPAIGN LOG'),
+        ...out(
+          timeline
+            .map((t) => `  ${pad(t.period, 18)}${t.title}\n  ${pad('', 18)}${t.organization}`)
+            .join('\n'),
+        ),
+      ];
+    case 'stats':
+      return [
+        ...out('PLAYER STATS'),
+        ...out(`  SCORE            ${String(state.score).padStart(6, '0')}`),
+        ...out(`  LEVEL            ${state.level} — ${state.levelCodename}`),
+        ...out(`  SKILLS UNLOCKED  ${state.skillsUnlocked}/${skills.length}`),
+        ...out(`  QUESTS OPENED    ${state.questsOpened}/${projects.length}`),
+        ...out(`  COINS FOUND      ${state.coinsCollected}/${coins.length}`),
+        ...out(`  ZONES FOUND      ${state.zonesDiscovered}/${worldZones.length}`),
+        ...out(`  ACHIEVEMENTS     ${state.unlockedAchievements.length}/${achievements.length}`),
+      ];
+    case 'achievements':
+      return [
+        ...out('TROPHY CASE'),
+        ...out(
+          achievements
+            .map((a) => `  ${state.unlockedAchievements.includes(a.id) ? '★' : '☆'} ${pad(a.title, 18)}${a.description}`)
+            .join('\n'),
+        ),
+        ...sys(`${state.unlockedAchievements.length}/${achievements.length} UNLOCKED.`),
       ];
     case 'resume':
-      return [{ text: `SAVE FILE LOCATION: ${personalInfo.resumeUrl}`, type: 'output' }];
-    case 'socials':
-      return [{ text: socialLinks.map((s) => `${s.name}: ${s.url}`).join('\n'), type: 'output' }];
+      return [
+        ...out(`SAVE FILE — ${personalInfo.resumeUrl}`),
+        ...sys('DOWNLOADABLE FROM CHARACTER SELECT, OR THE ROOFTOP TERMINAL IN THE DEVVERSE.'),
+      ];
     case 'contact':
       return [
-        { text: `CARRIER PIGEON FREQ: ${personalInfo.email[0]}`, type: 'output' },
-        { text: `GUILD HALL: ${personalInfo.website}`, type: 'output' },
+        ...out(`EMAIL  ${personalInfo.email[0]}`),
+        ...out(`SITE   ${personalInfo.website}`),
+        ...out(''),
+        ...out(socialLinks.map((s) => `${pad(s.name, 10)}${s.url}`).join('\n')),
       ];
-    case 'sudo hire me':
+    default: {
+      const hint = closest(c);
       return [
-        { text: 'ACCESS GRANTED.', type: 'system' },
-        { text: 'ACHIEVEMENT UNLOCKED: OFFER ACCEPTED (05/2026)', type: 'system' },
+        { text: `COMMAND NOT FOUND: ${raw.toUpperCase()}`, type: 'error' },
+        ...out(hint ? `DID YOU MEAN "${hint.toUpperCase()}"?` : 'TYPE "help" FOR THE COMMAND LIST.'),
       ];
-    default:
-      return [{ text: `COMMAND NOT FOUND: ${cmd.toUpperCase()} — TYPE "help"`, type: 'error' }];
+    }
   }
 }
 
 export default function DebugConsole() {
-  const { pushToast, unlockedAchievements, unlockAchievement } = useGame();
+  const {
+    pushToast,
+    unlockedAchievements,
+    unlockAchievement,
+    level,
+    levelCodename,
+    score,
+    skillsUnlocked,
+    questsOpened,
+    coinsCollected,
+    zonesDiscovered,
+  } = useGame();
   const [lines, setLines] = useState<Line[]>([
     { id: 0, text: BANNER, type: 'system' },
-    { id: 1, text: 'TYPE "help" TO LIST COMMANDS. HINT: TRY "sudo hire me".', type: 'output' },
+    { id: 1, text: 'TYPE "help" TO LIST COMMANDS. HINT: THERE ARE SECRETS.', type: 'output' },
   ]);
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
@@ -81,7 +234,7 @@ export default function DebugConsole() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [lines]);
 
-  const push = (newLines: { text: string; type: Line['type'] }[]) => {
+  const push = (newLines: Result[]) => {
     setLines((prev) => [
       ...prev,
       ...newLines.map((l) => ({ ...l, id: idRef.current++ })),
@@ -90,20 +243,32 @@ export default function DebugConsole() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const cmd = input;
-    if (!cmd.trim()) return;
-    push([{ text: `> ${cmd}`, type: 'input' }]);
+    const raw = input.trim().toLowerCase();
+    if (!raw) return;
+    push([{ text: `> ${input.trim()}`, type: 'input' }]);
     sound.play('click');
     if (!unlockedAchievements.includes('hacker')) unlockAchievement('hacker');
-    if (cmd.trim().toLowerCase() === 'clear') {
+
+    if (raw === 'clear') {
       setLines([]);
     } else {
-      push(runCommand(cmd));
+      push(
+        runCommand(raw, {
+          level,
+          levelCodename,
+          score,
+          skillsUnlocked: skillsUnlocked.length,
+          questsOpened: questsOpened.length,
+          coinsCollected: coinsCollected.length,
+          zonesDiscovered: zonesDiscovered.length,
+          unlockedAchievements,
+        }),
+      );
     }
-    if (cmd.trim().toLowerCase() === 'sudo hire me') {
-      pushToast('$', 'EASTER EGG', 'sudo hire me — access granted!');
-    }
-    setHistory((h) => [cmd, ...h]);
+
+    if (raw === 'sudo hire me') pushToast('$', 'EASTER EGG', 'sudo hire me — access granted!');
+
+    setHistory((h) => [raw, ...h]);
     setHistoryIdx(-1);
     setInput('');
   };
@@ -194,22 +359,6 @@ export default function DebugConsole() {
             {cmd}
           </button>
         ))}
-      </div>
-
-      {/* Side quests — personal research interests, kept out of the hero stats */}
-      <div className="pixel-border mt-6 w-full max-w-3xl bg-paper px-4 py-3">
-        <p className="font-pixel text-[8px] text-grape">SIDE QUESTS</p>
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {personalInfo.about.interests.map((item) => (
-            <span
-              key={item}
-              onMouseEnter={() => sound.play('hover')}
-              className="pixel-border-sm bg-cream px-2 py-1 font-mono text-[11px] font-bold text-ink"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   );

@@ -30,6 +30,7 @@ const DIGITS: Record<string, string[]> = {
   '5': ['111', '100', '111', '001', '111'],
   '6': ['111', '100', '111', '101', '111'],
   '7': ['111', '001', '010', '010', '010'],
+  '8': ['111', '101', '111', '101', '111'],
 };
 
 /** deterministic pseudo-random per tile coordinate */
@@ -168,11 +169,11 @@ function building(ctx: CanvasRenderingContext2D, x: number, y: number, i: number
 
 function drawProp(ctx: CanvasRenderingContext2D, ch: string, x: number, y: number, tx: number, ty: number, t: number, reduced: boolean) {
   const T = TILE;
-  const idx = ['1', '2', '3', '4', '5', '6', '7'].indexOf(ch);
+  const idx = ['1', '2', '3', '4', '5', '6', '7', '8'].indexOf(ch);
   if (idx >= 0) {
-    const bodies = ['#FFD9E3', '#D8E4FF', '#FFE9C9', '#E4D6FF', '#D9F5E6', '#FFD6C9', '#D6F0FF'];
-    const roofs = [C.hot, C.blue, '#FF9F1C', C.grape, '#0FA96F', '#FF6B35', '#2E9FD8'];
-    const signs = [C.ink, C.ink, C.ink, C.ink, C.ink, C.ink, C.ink];
+    const bodies = ['#FFD9E3', '#D8E4FF', '#FFE9C9', '#E4D6FF', '#D9F5E6', '#FFD6C9', '#D6F0FF', '#D8F5F0'];
+    const roofs = [C.hot, C.blue, '#FF9F1C', C.grape, '#0FA96F', '#FF6B35', '#2E9FD8', '#00B8A9'];
+    const signs = [C.ink, C.ink, C.ink, C.ink, C.ink, C.ink, C.ink, C.ink];
     building(ctx, x, y, idx, T * 2, T * 7, bodies[idx], roofs[idx], signs[idx], C.coin);
     px(ctx, x - 2, y - 12, T * 2 + 4, 2, C.ink);
     return;

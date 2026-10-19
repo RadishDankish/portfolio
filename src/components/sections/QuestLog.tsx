@@ -96,7 +96,7 @@ export default function QuestLog() {
         level={navLinks[3].level}
         codename={navLinks[3].codename}
         title="QUEST LOG"
-        subtitle="Every project in one place. Dossiers include the problem, my role, the architecture, the boss fight, and the loot."
+        subtitle="Please open the dossiers to see the problem, my role, the architecture, the boss fight, and the loot."
         accent="var(--color-blue)"
       />
 
@@ -121,12 +121,6 @@ export default function QuestLog() {
           className="pixel-border bg-grape px-6 py-3 font-pixel text-[10px] text-cream transition-transform hover:-translate-y-1 active:translate-y-0.5"
         >
           EXPLORE THESE IN THE DEVVERSE ▶
-        </button>
-        <button
-          onClick={() => { sound.play('click'); scrollToSection('terminal'); }}
-          className="pixel-border bg-blue px-6 py-3 font-pixel text-[10px] text-cream transition-transform hover:-translate-y-1 active:translate-y-0.5"
-        >
-          NEXT LEVEL ▶
         </button>
       </div>
 

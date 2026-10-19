@@ -64,7 +64,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [skillsUnlocked, setSkillsUnlocked] = useState<string[]>([]);
   const [questsOpened, setQuestsOpened] = useState<string[]>([]);
   const [unlockedAchievements, setUnlockedAchievements] = useState<string[]>([]);
-  const [soundOn, setSoundOn] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
   const [godMode, setGodMode] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [zonesDiscovered, setZonesDiscovered] = useState<string[]>([]);
@@ -159,6 +159,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const unlockSkill = useCallback(
     (id: string) => {
       if (skillsRef.current.includes(id)) return;
+      const node = skills.find((s) => s.id === id);
+      // Enforce the prerequisite wiring at the source of truth.
+      const missing = node?.requires?.filter((req) => !skillsRef.current.includes(req)) ?? [];
+      if (!node || missing.length > 0) return;
       skillsRef.current = [...skillsRef.current, id];
       sound.play('powerup');
       addXp(50);
@@ -237,7 +241,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, [activeSection, scrollProgress, unlockAchievement]);
 
   useEffect(() => {
-    if (skillsUnlocked.length > 0) unlockAchievement('skillmaster');
+    if (skillsUnlocked.length >= skills.length) unlockAchievement('skillmaster');
   }, [skillsUnlocked, unlockAchievement]);
 
   useEffect(() => {

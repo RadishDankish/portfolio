@@ -20,8 +20,8 @@ export function PixelHeart({ className = '' }: { className?: string }) {
 
 const HIGH_SCORES = [
   { rank: '1ST', name: 'DANISH', score: '999900' },
-  { rank: '2ND', name: 'CPU', score: '001250' },
-  { rank: '3RD', name: 'BUG', score: '000010' },
+  { rank: '2ND', name: 'RADISH', score: '001250' },
+  { rank: '3RD', name: 'DANKISH', score: '000010' },
 ];
 
 export default function Hero() {
@@ -151,11 +151,9 @@ export default function Hero() {
       {/* Bottom marquee */}
       <div className="absolute bottom-0 left-0 w-full overflow-hidden border-y-[3px] border-ink bg-ink py-2">
         <div className="marquee-track flex w-max gap-8 whitespace-nowrap font-pixel text-[9px] text-coin">
-          {Array.from({ length: 2 }).map((_, i) => (
+          {Array.from({ length: 3 }).map((_, i) => (
             <span key={i} className="flex gap-8">
-              <span>★ HIGH SCORE 999900 — DANISH.EXE</span>
-              <span>◆ FULL STACK + AI ENGINEER</span>
-              <span>▶ INSERT COIN TO CONTINUE</span>
+              <span>◆ FULL STACK DEV + AI ENGINEER</span>
               <span>✦ NASHIK, MAHARASHTRA</span>
               <span>◆ POWERED BY CAFFEINE</span>
             </span>

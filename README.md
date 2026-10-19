@@ -22,7 +22,7 @@ npm run test:engine  # headless engine tests (movement, collision, interaction, 
 - Compact tilemap (64×46) with 5 zones: Neural Lab, Build District, Agent Factory, The Arcade, The Rooftop
 - WASD / arrow keys to move, `E` to interact, tap/click the map to walk there, virtual D-pad + `E` button on touch
 - AABB collision, zone discovery, fast travel, minimap, camera follow
-- Every interactable opens a dossier: projects (7), research (3), concept notes (5), info terminals, and a hidden secret room unlocked after discovering all 5 zones
+- Every interactable opens a dossier: projects (8), research (3), concept notes (5), info terminals, and a hidden secret room unlocked after discovering all 5 zones
 - Engine pauses when off-screen or when the tab is hidden; respects `prefers-reduced-motion`
 
 ## Content
@@ -35,9 +35,10 @@ Everything lives in `src/data/portfolio.ts`:
 - `secretDoc` — hidden-room content (**contains a marked placeholder for you to fill in**)
 - `coins`, `achievements`, `worldZones` — collectibles and game state
 - `interactables` in `src/game/world/worldData.ts` — world objects and what they open
+- `terminalCommands` + `terminalAliases` — debug console commands (`help`, `about`, `skills`, `stack`, `projects`, `timeline`, `stats`, `achievements`, `resume`, `contact`, `clear`) and their aliases
 
 ## Notes
 
-- Sound is **muted by default**; toggle in the HUD (`SOUND ON/OFF`)
+- Sound is **on by default**; toggle in the HUD (`SOUND ON/OFF`)
 - Cabinet #3 and the secret dossier contain clearly marked placeholders awaiting real content
 - Engine logic is verified by `npm run test:engine`

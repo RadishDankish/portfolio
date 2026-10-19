@@ -15,7 +15,7 @@ export const WORLD_H = 46;
    '.' default floor   '=' road   'L' lab floor   'D' district floor
    'F' factory floor   'A' arcade floor   'R' rooftop floor
    '#' fence/wall      'X' corrupted wall (secret)
-   '1'-'7' project buildings   'P' lab building   'Y' factory hall
+   '1'-'8' project buildings   'P' lab building   'Y' factory hall
    'C' computer/terminal  'K' experiment board  'B' robot  'V' conveyor
    'G' arcade cabinet  'S' telescope  'E' elevator  'M' vending/token
    'F' also used for fountain? no — 'O' fountain  '!' signpost  'W' lamp
@@ -23,7 +23,7 @@ export const WORLD_H = 46;
 ------------------------------------------ */
 
 const SOLID = new Set([
-  '#', 'X', '1', '2', '3', '4', '5', '6', '7', 'P', 'Y', 'C', 'K',
+  '#', 'X', '1', '2', '3', '4', '5', '6', '7', '8', 'P', 'Y', 'C', 'K',
   'B', 'V', 'G', 'S', 'E', 'M', 'O', '!', 'W', 't', 'T',
 ]);
 
@@ -77,7 +77,7 @@ function buildGrid(): string[][] {
   put(15, 20, 'f');
 
   // ---- Build District ----
-  const buildingChars = ['1', '2', '3', '4', '5', '6', '7'];
+  const buildingChars = ['1', '2', '3', '4', '5', '6', '7', '8'];
   buildingChars.forEach((ch, i) => {
     rect(33 + i * 3, 13, 2, 7, ch);
   });

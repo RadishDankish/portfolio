@@ -215,10 +215,10 @@ export default function DossierModal({ doc, onClose, onNavigate, navLabel }: Pro
             exit={{ scale: 0.85, y: 24 }}
             transition={{ type: 'spring', stiffness: 260, damping: 22 }}
             onClick={(e) => e.stopPropagation()}
-            className="pixel-border scanlines relative my-auto max-h-[88vh] w-full max-w-2xl overflow-y-auto overscroll-contain bg-cream p-6 pt-12 md:p-8 md:pt-14"
+            className="pixel-border scanlines relative my-auto max-h-[88vh] w-full max-w-2xl overflow-y-auto overscroll-contain bg-cream"
             style={{ WebkitOverflowScrolling: 'touch' }}
           >
-            <div className="sticky top-0 z-10 -mx-6 -mt-12 mb-4 flex items-center justify-between bg-cream/95 px-6 py-2 backdrop-blur-sm md:-mx-8 md:-mt-14 md:px-8">
+            <div className="sticky top-0 z-20 flex items-center justify-between border-b-[3px] border-ink bg-cream px-6 py-2.5 md:px-8">
               <span className="font-pixel text-[8px]" style={{ color: meta.color }}>
                 {meta.label}
               </span>
@@ -252,13 +252,15 @@ export default function DossierModal({ doc, onClose, onNavigate, navLabel }: Pro
               </div>
             </div>
 
-            <h3 className="font-pixel text-sm leading-relaxed text-ink">{doc.title.toUpperCase()}</h3>
-            {doc.kind === 'info' && doc.tag && (
-              <span className="pixel-border-sm mt-2 inline-block bg-paper px-2 py-1 font-pixel text-[7px] text-ink-soft">
-                {doc.tag}
-              </span>
-            )}
-            <Body doc={doc} />
+            <div className="p-6 md:p-8">
+              <h3 className="font-pixel text-sm leading-relaxed text-ink">{doc.title.toUpperCase()}</h3>
+              {doc.kind === 'info' && doc.tag && (
+                <span className="pixel-border-sm mt-2 inline-block bg-paper px-2 py-1 font-pixel text-[7px] text-ink-soft">
+                  {doc.tag}
+                </span>
+              )}
+              <Body doc={doc} />
+            </div>
           </motion.div>
         </motion.div>
       )}
