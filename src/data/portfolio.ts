@@ -453,30 +453,32 @@ export const projects: Quest[] = [
   {
     id: 'auction-platform',
     title: 'Auction Platform',
-    summary: 'Full-stack MERN auction platform with real-time bidding and JWT auth.',
+    summary: 'Full-stack MERN auction house with OTP auth, real-time bidding and a cron-driven lifecycle.',
     description:
-      'Built a full-stack online auction platform using the MERN stack featuring real-time bidding, secure JWT-based authentication with bcrypt password hashing, and role-based access control for buyers, sellers, and admins. Designed RESTful APIs for auction and bid management with structured MongoDB schemas.',
+      'Built AuctionHub, a MERN auction platform where sellers list items and schedule timed auctions, bidders compete in real time over Socket.IO rooms, and a per-minute cron scheduler opens and closes auctions automatically. Auth is a two-step email OTP flow with JWT sessions, bids are guarded by an atomic conditional update, and winners complete a simulated checkout with email notifications.',
     features: [
-      'Real-time bidding over websockets',
-      'JWT auth with bcrypt password hashing',
-      'Role-based access control (buyer / seller / admin)',
-      'RESTful APIs for auction and bid management',
+      'Email OTP two-factor auth — signup and login both require a 6-digit code',
+      'Real-time bidding over per-auction Socket.IO rooms with anti-sniping extensions',
+      'Cron scheduler starts and ends auctions and enforces reserve prices',
+      'Seller dashboard: image uploads, watchlist, auction start and winner checkout',
+      'Admin panel for users and live auctions, enforced server-side',
     ],
-    techStack: ['MongoDB', 'Express', 'React', 'Node.js', 'JWT'],
-    github: '',
+    techStack: ['MongoDB', 'Express', 'React', 'Node.js', 'Socket.IO', 'JWT'],
+    github: 'https://github.com/RadishDankish/auction',
     live: '',
     image: '/img/quest-auction.svg',
-    difficulty: 4,
+    difficulty: 5,
     boss: {
       title: 'BOSS: The Sniping Bidder',
       description:
-        'Kept bids consistent under race conditions — multiple users bidding in the same milliseconds without double-counts or stale state.',
+        'Two bidders can hit the same price in the same millisecond. One conditional MongoDB update makes the comparison and write atomic, and late snipes extend the auction by two minutes.',
     },
     learnings: [
-      'Designed real-time systems with websockets and optimistic UI updates',
-      'Learned secure auth flows: JWT lifecycles, bcrypt hashing, RBAC',
+      'Enforced a bidding invariant in one atomic MongoDB operation instead of read-then-write',
+      'Built a real-time layer with Socket.IO rooms, cron-driven state transitions and notification emails',
+      'Verified the whole flow with a 46-check API smoke test and a full browser walkthrough',
     ],
-    xp: 400,
+    xp: 500,
   },
   {
     id: 'equity-research-system',
@@ -537,29 +539,32 @@ export const projects: Quest[] = [
   {
     id: 'image-to-latex-ocr',
     title: 'Image to LaTeX OCR',
-    summary: 'PyTorch CNN encoder + LSTM decoder with Bahdanau attention that converts handwritten equations to LaTeX.',
+    summary: 'PyTorch CNN-LSTM with a row encoder and coverage attention that turns formula images into LaTeX.',
     description:
-      'Developed an Image-to-LaTeX OCR system using a CNN encoder → LSTM decoder architecture with Bahdanau attention to convert handwritten mathematical equations into LaTeX markup. Trained on the CROHME 2019 handwritten mathematical expression dataset with custom preprocessing, tokenization, and sequence generation pipelines.',
+      'Built an image-to-LaTeX system with a 6.57M-parameter CNN-LSTM: a four-block CNN extracts visual features, a bidirectional GRU row encoder captures horizontal layout, and a Bahdanau attention decoder with coverage generates the LaTeX token by token. Trained on im2latex-100k with aspect-preserving size buckets and decoded with beam search, it reaches 38.8% exact match and 80.4 BLEU-4 on the full 10,284-formula test split.',
     features: [
-      'CNN encoder for extracting spatial features from handwritten equations',
-      'LSTM decoder with Bahdanau attention for LaTeX token generation',
-      'Custom vocabulary creation, tokenization, padding, and batching pipeline',
+      'Row encoder (bi-GRU) over CNN features to model horizontal formula layout',
+      'Bahdanau attention with a coverage vector to reduce repetition on long formulas',
+      '19 aspect-preserving size buckets instead of one stretched canvas',
+      'Beam search (k=5) with GNMT length normalization at inference',
+      '544-token vocabulary built from the train split only',
     ],
-    techStack: ['Python', 'PyTorch', 'CNN', 'LSTM', 'NumPy'],
+    techStack: ['Python', 'PyTorch', 'CNN', 'GRU', 'LSTM', 'Beam Search'],
     github: 'https://github.com/RadishDankish/LATEX_OCR',
     live: '',
     image: '/img/quest-latex.svg',
-    difficulty: 4,
+    difficulty: 5,
     boss: {
-      title: 'BOSS: The Variable Sphinx',
+      title: 'BOSS: The Stretched Canvas',
       description:
-        'Handled variable-length LaTeX sequences with padding, masking and stable encoder-decoder training without overfitting.',
+        'The v1 model exact-matched just 8% of test formulas because a fixed 64×400 resize squashed tall fractions and matrices. Rebuilding the input pipeline and adding layout encoding took it to 38.8%.',
     },
     learnings: [
-      'Built an end-to-end encoder-decoder architecture with attention',
-      'Gained practical experience with custom PyTorch datasets, dataloaders and training loops',
+      'Diagnosed a data-pipeline failure as the real bottleneck, not the decoder',
+      'Learned how row encoders and coverage attention stabilize long-sequence generation',
+      'Tuned the full training recipe — cosine LR, AMP, early stopping and beam search',
     ],
-    xp: 450,
+    xp: 600,
   },
   {
     id: 'dengue-drug-efficacy-predictor',
@@ -725,7 +730,7 @@ export const timeline: TimelineItem[] = [
     organization: 'Full-Stack Build · MERN',
     period: 'May 2026 — Present',
     description:
-      'Built a full-stack auction platform with real-time bidding, JWT auth with bcrypt hashing, role-based access control and RESTful APIs.',
+      'Built AuctionHub, a MERN auction platform with email-OTP auth, real-time Socket.IO bidding, a cron-driven auction lifecycle and atomic bid updates under concurrency.',
   },
   {
     id: 'exp-ocr',
@@ -734,7 +739,7 @@ export const timeline: TimelineItem[] = [
     organization: 'Deep Learning Build · PyTorch',
     period: 'Jun 2026',
     description:
-      'CNN encoder → LSTM decoder with Bahdanau attention for converting handwritten equations into LaTeX, trained on the CROHME 2019 dataset.',
+      'CNN-LSTM with a bidirectional GRU row encoder and coverage attention for converting formula images into LaTeX, trained on im2latex-100k — 38.8% exact match and 80.4 BLEU-4 on the full test split.',
   },
   {
     id: 'exp-research-agent',
@@ -925,17 +930,19 @@ export const questDocs: Record<string, QuestDoc> = {
   },
   'auction-platform': {
     problem:
-      'Most auction demos fake the "live" part — no real-time bidding, weak auth, and no way to separate buyers, sellers and admins. I wanted the whole loop, built properly.',
+      'Most auction demos fake the "live" part — no real-time bidding, weak auth, and nothing stopping two bidders from overwriting each other at the same price. I wanted the whole loop: listing, scheduling, live bidding, payment and admin oversight.',
     approach:
-      'Built the platform MERN-stack-first, then layered the hard parts: real-time bidding over websockets, JWT auth with bcrypt hashing, and role-based access control enforced on both client and API.',
+      'Built the platform MERN-stack-first, then layered the hard parts: two-step email OTP auth, real-time bidding over per-auction Socket.IO rooms, a per-minute cron scheduler for start/end and reserve checks, and a simulated checkout for winners. Every bid goes through a single conditional MongoDB update so concurrent requests cannot overwrite a higher price.',
     architecture:
-      'React client with role-aware views · Express REST APIs for auctions and bids · MongoDB with structured bid/auction schemas · JWT session lifecycle with bcrypt password hashing · WebSocket channel broadcasting bid events.',
+      'React 19 SPA (Vite, React Router, Tailwind) · Express 5 REST API with Helmet, CORS and rate limiting · MongoDB + Mongoose models for User, Category, Item, Auction and Bid · Socket.IO rooms per auction · node-cron scheduler for state transitions · Nodemailer for OTP and auction emails · Multer disk uploads.',
     results:
-      'Full auction lifecycle works end to end: listing, real-time bidding, and role-gated seller/admin management.',
+      'The full auction lifecycle works end to end — OTP signup, item upload, scheduled auction, live bidding, winner payment and admin oversight — verified with a 46-check API smoke test and a complete browser flow.',
     contributions: [
-      'Designed RESTful APIs for auction and bid management with structured MongoDB schemas',
-      'Implemented JWT auth with bcrypt hashing and RBAC (buyer / seller / admin)',
-      'Built real-time bidding with websockets and conflict-safe bid updates',
+      'Built the auth flow: bcrypt passwords, hashed 6-digit OTPs with expiry, timing-safe verification and 30-day JWTs',
+      'Implemented the atomic bid guard, anti-sniping and the Socket.IO real-time layer',
+      'Built the cron auction scheduler with reserve-price handling and winner emails',
+      'Shipped the seller dashboard, watchlist, simulated checkout and admin panel',
+      'Fixed multipart validation ordering, missing user fields and the payment email import found during verification',
     ],
     links: [],
   },
@@ -971,17 +978,18 @@ export const questDocs: Record<string, QuestDoc> = {
   },
   'image-to-latex-ocr': {
     problem:
-      'Handwritten equations are trapped on paper. Turning an image into correct LaTeX is a sequence problem — pixels in, tokens out — with no clean alignment between them.',
+      'Math formulas are 2D — fractions, subscripts and superscripts break the left-to-right assumption of normal OCR. Turning a formula image into correct LaTeX is a sequence problem with no clean alignment between pixels and tokens.',
     approach:
-      'Trained a CNN encoder → LSTM decoder with Bahdanau attention on the CROHME 2019 handwritten expression dataset, with a custom preprocessing, tokenization and padding pipeline built from scratch.',
+      'Built a CNN-LSTM encoder-decoder with two upgrades that mattered most: an aspect-preserving size-bucket pipeline instead of one stretched canvas, and a bidirectional GRU row encoder that captures horizontal layout before attention. Added coverage attention and beam search to stop long formulas from repeating or dropping terms.',
     architecture:
-      'CNN visual feature encoder · LSTM sequence decoder with Bahdanau attention · Custom LaTeX vocabulary, tokenizer and batching pipeline.',
+      'Four-block CNN (1→64→128→256→512) · bidirectional GRU row encoder · Bahdanau additive attention with a coverage vector · LSTMCell decoder over a 544-token vocabulary · 19 im2latex size buckets with per-batch dynamic padding · beam search k=5 with GNMT length normalization.',
     results:
-      'End-to-end conversion of handwritten equation images into LaTeX markup, trained and evaluated on the CROHME 2019 benchmark.',
+      '38.80% token exact match, 80.37 BLEU-4, 89.70% token accuracy and 89.16% edit similarity across all 10,284 test formulas — pix2tex-level exact match with roughly 4× fewer parameters.',
     contributions: [
-      'Built the encoder-decoder architecture and training loop in PyTorch',
-      'Designed the preprocessing and tokenization pipeline',
-      'Tuned and evaluated sequence generation quality',
+      'Diagnosed the v1 bottleneck as input preprocessing plus a missing layout encoder, not the decoder',
+      'Implemented the row encoder, coverage attention and size-bucketed input pipeline',
+      'Added beam-search decoding, a train-only vocabulary and a v1→v2 checkpoint guard',
+      'Built the evaluation harness for exact match, aligned token accuracy, edit similarity and BLEU-4',
     ],
     links: [],
   },
