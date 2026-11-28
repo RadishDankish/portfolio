@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { timeline, navLinks, type TimelineItem } from '../../data/portfolio';
+import { timeline, sectionMeta, type TimelineItem } from '../../data/portfolio';
 import { sound } from '../../game/sounds';
 import { scrollToSection } from '../../utils/helpers';
 import SectionHeader from '../ui/SectionHeader';
@@ -56,10 +56,10 @@ export default function CampaignMap() {
     <section id="timeline" className="relative flex min-h-screen flex-col items-center px-4 py-24" aria-label="Campaign map">
       <SectionHeader
         id="timeline"
-        level={navLinks[4].level}
-        codename={navLinks[4].codename}
+        level={sectionMeta('timeline').level}
+        codename={sectionMeta('timeline').codename}
         title="ORIGIN STORY"
-        subtitle="The campaign map so far — six stages cleared, more to unlock."
+        subtitle={`The campaign map so far — ${timeline.length} stages cleared, more to unlock.`}
         accent="var(--color-lime)"
       />
 

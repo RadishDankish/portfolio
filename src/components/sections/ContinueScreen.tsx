@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaTwitter, FaInstagram, FaEnvelope, FaArrowUp } from 'react-icons/fa';
-import { navLinks, personalInfo, socialLinks, coins } from '../../data/portfolio';
+import { sectionMeta, personalInfo, socialLinks, coins } from '../../data/portfolio';
 import { useGame } from '../../game/GameContext';
 import { sound } from '../../game/sounds';
 import { scrollToSection } from '../../utils/helpers';
@@ -34,8 +34,8 @@ export default function ContinueScreen() {
     <section id="socials" className="relative flex min-h-screen flex-col items-center justify-center px-4 py-24" aria-label="Continue screen">
       <SectionHeader
         id="socials"
-        level={navLinks[7].level}
-        codename={navLinks[7].codename}
+        level={sectionMeta('socials').level}
+        codename={sectionMeta('socials').codename}
         title="CONTINUE?"
         subtitle="The adventure continues. Insert coin — or just send a message."
         accent="var(--color-coin)"

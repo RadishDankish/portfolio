@@ -58,7 +58,7 @@ export type DocView =
       tagline: string;
       body: string;
       quote: string;
-      placeholder: string;
+      note: string;
       devJokes: string[];
     }
   | {
@@ -104,14 +104,14 @@ export function questView(quest: Quest): Extract<DocView, { kind: 'quest' }> {
   };
 }
 
-function researchView(id: string): DocView {
+export function researchView(id: string): DocView {
   const r = researchDocs.find((d) => d.id === id);
   if (!r) return { kind: 'info', id, title: 'SIGNAL LOST', lines: ['This terminal is still booting.'] };
   return {
     kind: 'research',
     id: r.id,
     title: r.title,
-    subtitle: `${r.lab} · Guide: ${r.guide}`,
+    subtitle: `${r.role} · ${r.lab} · Guide: ${r.guide}`,
     period: r.period,
     problem: r.problem,
     approach: r.approach,
@@ -148,7 +148,7 @@ export function docViewFor(it: Interactable): DocView {
         tagline: secretDoc.tagline,
         body: secretDoc.body,
         quote: secretDoc.quote,
-        placeholder: secretDoc.placeholder,
+        note: secretDoc.note,
         devJokes: secretDoc.devJokes,
       };
     case 'info':

@@ -1,5 +1,5 @@
 import { WorldEngine } from '../src/game/world/engine';
-import { SPAWN, interactables, isSolid, zoneEntrances } from '../src/game/world/worldData';
+import { FACTORY_QUEST_IDS, SPAWN, districtProjects, interactables, isSolid, zoneEntrances } from '../src/game/world/worldData';
 import { projects } from '../src/data/portfolio';
 
 let rafCb: FrameRequestCallback | null = null;
@@ -68,17 +68,30 @@ const clampedX = engine.player.x / 16;
 ok('fence blocks movement', clampedX >= 0.9 && clampedX < 3.2, `x=${clampedX.toFixed(2)} tiles`);
 engine.clearKeys();
 
-// 4. building interaction — every project has a building in the district
-const firstBuilding = interactables.find((i) => i.id === `building-${projects[0].id}`);
-ok('first building is projects[0]', firstBuilding?.x === 34, firstBuilding?.id ?? 'none');
+// 4. building interaction — every district project has a building
+const firstBuilding = interactables.find((i) => i.id === `building-${districtProjects[0].id}`);
+ok('first building is districtProjects[0]', firstBuilding?.x === 34, firstBuilding?.id ?? 'none');
 engine.teleport(34, 21);
 const b = engine.interact();
-ok('building prompt near building 1', b?.id === `building-${projects[0].id}`, b?.id ?? 'none');
+ok('building prompt near building 1', b?.id === `building-${districtProjects[0].id}`, b?.id ?? 'none');
 
-for (let i = 0; i < projects.length; i++) {
+for (let i = 0; i < districtProjects.length; i++) {
   engine.teleport(33 + i * 3 + 1, 20);
   const hit = engine.interact();
-  ok(`building ${i + 1} reachable`, hit?.id === `building-${projects[i].id}`, hit?.id ?? 'none');
+  ok(`building ${i + 1} reachable`, hit?.id === `building-${districtProjects[i].id}`, hit?.id ?? 'none');
+}
+
+// 4b. every project is in the world exactly once: a district building or a factory pod
+const worldQuestIds = interactables.filter((i) => i.doc.kind === 'quest' && i.zone !== 'arcade').map((i) => (i.doc as { id: string }).id);
+const missing = projects.filter((p) => !worldQuestIds.includes(p.id)).map((p) => p.id);
+ok('every project placed in the world', missing.length === 0, missing.join(','));
+ok('district holds at most 9 buildings', districtProjects.length <= 9, String(districtProjects.length));
+for (const id of FACTORY_QUEST_IDS) {
+  const pod = interactables.find((i) => i.doc.kind === 'quest' && (i.doc as { id: string }).id === id && i.zone === 'agent-factory');
+  if (!pod) { ok(`factory pod ${id} exists`, false); continue; }
+  engine.teleport(pod.x, pod.y + 1);
+  const hit = engine.interact();
+  ok(`factory pod ${id} reachable`, hit?.id === pod.id, hit?.id ?? 'none');
 }
 
 // 5. secret gated until all zones

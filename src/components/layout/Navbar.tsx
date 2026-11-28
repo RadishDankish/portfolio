@@ -56,12 +56,12 @@ export default function Navbar() {
                   key={link.id}
                   onClick={() => go(link.id)}
                   onMouseEnter={() => sound.play('hover')}
-                  className={`pixel-border-sm flex items-center gap-1.5 px-2.5 py-1.5 font-pixel text-[8px] transition-transform hover:-translate-y-0.5 ${
+                  className={`pixel-border-sm flex items-center gap-1 px-1.5 py-1.5 font-pixel text-[8px] transition-transform xl:px-2 hover:-translate-y-0.5 ${
                     isActive ? 'bg-coin text-ink' : 'bg-paper text-ink hover:bg-white'
                   }`}
                   aria-current={isActive ? 'true' : undefined}
                 >
-                  <span className={isActive ? 'text-ink/60' : 'text-hot'}>{String(link.level).padStart(2, '0')}</span>
+                  <span className={`hidden xl:inline ${isActive ? 'text-ink/60' : 'text-hot'}`}>{String(link.level).padStart(2, '0')}</span>
                   {link.short.toUpperCase()}
                 </button>
               );
@@ -75,8 +75,8 @@ export default function Navbar() {
               <span className="font-pixel text-[9px] text-ink">
                 {coinsCollected.length}/{coins.length}
               </span>
-              <span className="hidden h-3.5 w-px bg-ink/20 md:block" />
-              <span className="font-pixel hidden text-[9px] text-ink md:block">{String(score).padStart(6, '0')}</span>
+              <span className="hidden h-3.5 w-px bg-ink/20 md:block lg:hidden xl:block" />
+              <span className="font-pixel hidden text-[9px] text-ink md:block lg:hidden xl:block">{String(score).padStart(6, '0')}</span>
             </div>
             <button
               onClick={toggleSound}

@@ -11,6 +11,7 @@ import Hero from './components/sections/Hero';
 import CharacterSelect from './components/sections/CharacterSelect';
 import SkillTreeSection from './components/sections/SkillTree';
 import QuestLog from './components/sections/QuestLog';
+import ResearchLab from './components/sections/ResearchLab';
 import CampaignMap from './components/sections/CampaignMap';
 import Devverse from './components/sections/Devverse';
 import DebugConsole from './components/sections/DebugConsole';
@@ -19,12 +20,13 @@ import { useGame } from './game/GameContext';
 
 export default function App() {
   const [booted, setBooted] = useState(false);
+  const finishBoot = () => setBooted(true);
   const { godMode } = useGame();
 
   return (
     <div className={godMode ? 'god-mode' : undefined}>
       <AnimatePresence>
-        {!booted && <BootScreen onDone={() => setBooted(true)} />}
+        {!booted && <BootScreen onDone={finishBoot} />}
       </AnimatePresence>
       <AnimatePresence>
         {booted && (
@@ -41,6 +43,7 @@ export default function App() {
               <CharacterSelect />
               <SkillTreeSection />
               <QuestLog />
+              <ResearchLab />
               <CampaignMap />
               <Devverse />
               <DebugConsole />

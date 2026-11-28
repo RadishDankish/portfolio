@@ -3,9 +3,10 @@ import { motion } from 'framer-motion';
 import {
   achievements,
   coins,
-  navLinks,
+  sectionMeta,
   personalInfo,
   projects,
+  researchDocs,
   skills,
   socialLinks,
   terminalAliases,
@@ -50,6 +51,7 @@ const HELP: [string, string][] = [
   ['skills', 'every skill node with its level'],
   ['stack', 'technologies used across the quests'],
   ['projects', 'all quests, XP and tech'],
+  ['research', 'lab projects, guides and results'],
   ['timeline', 'education, research and roles'],
   ['stats', 'your progress through this site'],
   ['achievements', 'trophies and how to earn them'],
@@ -114,8 +116,10 @@ function runCommand(raw: string, state: TerminalState): Result[] {
 
   if (c === 'sudo hire me') {
     return [
-      ...sys('ACCESS GRANTED.'),
-      ...sys('ACHIEVEMENT UNLOCKED: OFFER ACCEPTED (05/2026)'),
+      ...sys('ACCESS GRANTED. RECRUITER MODE ENABLED.'),
+      ...out(`DIRECT LINE  ${personalInfo.email[0]}`),
+      ...out(`SAVE FILE    ${personalInfo.resumeUrl}`),
+      ...sys('PLAYER ONE IS OPEN TO OPPORTUNITIES. INSERT OFFER TO CONTINUE.'),
     ];
   }
 
@@ -139,7 +143,7 @@ function runCommand(raw: string, state: TerminalState): Result[] {
     case 'skills':
       return [
         ...out(`SKILL TREE — ${skills.length} NODES`),
-        ...out(skills.map((s) => `  ${pad(s.name, 24)}${String(s.level).padStart(3)}   ${s.years}y`).join('\n')),
+        ...out(skills.map((s) => `  ${pad(s.name, 26)}${pad(`${s.years}y`, 5)}${s.projects.length ? s.projects.join(', ') : '—'}`).join('\n')),
       ];
     case 'stack':
       return [
@@ -151,6 +155,21 @@ function runCommand(raw: string, state: TerminalState): Result[] {
         ...out(`QUESTS — ${projects.length} AVAILABLE`),
         ...out(projects.map((p) => `  [+${p.xp} XP] ${pad(p.title, 34)}${p.techStack.join('/')}`).join('\n')),
         ...sys('NOTHING IS LOCKED. EVERY DOSSIER IS OPEN.'),
+      ];
+    case 'research':
+      return [
+        ...out(`RESEARCH LAB — ${researchDocs.length} EXPERIMENTS`),
+        ...out(
+          researchDocs
+            .map(
+              (r) =>
+                `  [${r.status === 'complete' ? 'CLEARED' : 'RUNNING'}] ${r.title}\n` +
+                `  ${pad('', 10)}${r.role} · ${r.guide} · ${r.period}\n` +
+                `  ${pad('', 10)}${r.highlight.value}`,
+            )
+            .join('\n'),
+        ),
+        ...sys('FULL LAB NOTES IN THE RESEARCH LAB SECTION, OR THE NEURAL LAB IN THE DEVVERSE.'),
       ];
     case 'timeline':
       return [
@@ -296,8 +315,8 @@ export default function DebugConsole() {
     <section id="terminal" className="relative flex min-h-screen flex-col items-center px-4 py-24" aria-label="Debug console">
       <SectionHeader
         id="terminal"
-        level={navLinks[6].level}
-        codename={navLinks[6].codename}
+        level={sectionMeta('terminal').level}
+        codename={sectionMeta('terminal').codename}
         title="DEBUG CONSOLE"
         subtitle="A working terminal with real commands. Up-arrow recalls history. Yes, there are secrets."
         accent="var(--color-sky)"

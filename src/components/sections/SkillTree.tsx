@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { skills, navLinks, type SkillNode } from '../../data/portfolio';
+import { skills, sectionMeta, type SkillNode } from '../../data/portfolio';
 import { useGame } from '../../game/GameContext';
 import { sound } from '../../game/sounds';
 import SectionHeader from '../ui/SectionHeader';
@@ -25,6 +25,14 @@ const SHORT: Record<string, string> = {
   restapi: 'API',
   socketio: 'IO',
   sql: 'SQL',
+  fastapi: 'FA',
+  rnn: 'RNN',
+  computer_vision: 'CV',
+  diffusion: 'DIF',
+  llm_apis: 'API',
+  embeddings: 'EMB',
+  vector_db: 'VDB',
+  llm_eval: 'EVL',
   python: 'PY',
   numpy_pandas: 'NP',
   pytorch: 'PT',
@@ -134,8 +142,8 @@ export default function SkillTreeSection() {
     >
       <SectionHeader
         id="skills"
-        level={navLinks[2].level}
-        codename={navLinks[2].codename}
+        level={sectionMeta('skills').level}
+        codename={sectionMeta('skills').codename}
         title="SKILL TREE"
         subtitle="Every node is wired to the skill that unlocks it. Unlock prerequisites first — just like the real thing."
         accent="var(--color-grape)"
@@ -198,9 +206,9 @@ export default function SkillTreeSection() {
                       <span className="font-pixel block text-[9px] text-ink">{node.name}</span>
                       <span className="mt-1 block font-mono text-[10px] text-ink-soft">
                         {unlocked
-                          ? `LV ${node.level} · ${node.proficiency}%`
+                          ? `${node.years}Y XP${node.projects.length ? ` · ${node.projects.length} ${node.projects.length === 1 ? 'PROJECT' : 'PROJECTS'}` : ''}`
                           : ready
-                            ? `LV ${node.level} · READY`
+                            ? `${node.years}Y XP · READY`
                             : 'LOCKED'}
                       </span>
                     </span>
@@ -231,15 +239,12 @@ export default function SkillTreeSection() {
                 <div>
                   <p className="font-pixel text-sm text-cream">{selected.name}</p>
                   <p className="mt-2 font-mono text-xs text-sky">
-                    {selected.category} · {selected.years} YEARS XP · LV {selected.level}
+                    {selected.category} · {selected.years} {selected.years === 1 ? 'YEAR' : 'YEARS'} XP
                   </p>
-                  <div className="mt-3 h-4 w-48 border-2 border-cream p-[2px]">
-                    <div className="xp-fill h-full" style={{ width: `${selected.proficiency}%` }} />
-                  </div>
-                  <p className="mt-3 font-mono text-xs text-cream/70">
-                    USED IN: {selected.projects.length ? selected.projects.join(' · ') : 'TOP SECRET'}
-                  </p>
-                  <p className="mt-2 font-mono text-xs text-cream/70">
+                  {selected.projects.length > 0 && (
+                    <p className="mt-3 font-mono text-xs text-cream/70">USED IN: {selected.projects.join(' · ')}</p>
+                  )}
+                  <p className={`${selected.projects.length ? 'mt-2' : 'mt-3'} font-mono text-xs text-cream/70`}>
                     REQUIRES:{' '}
                     {selected.requires?.length
                       ? selected.requires

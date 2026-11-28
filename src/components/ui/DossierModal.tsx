@@ -153,8 +153,8 @@ function Body({ doc }: { doc: DocView }) {
             <p className="font-mono text-sm text-lime">{doc.quote}</p>
           </div>
           <div className="pixel-border mt-4 bg-paper p-4">
-            <p className="font-pixel mb-2 text-[8px] text-hot">PLACEHOLDER — AWAITING CONTENT</p>
-            <p className="text-sm leading-relaxed text-ink-soft">{doc.placeholder}</p>
+            <p className="font-pixel mb-2 text-[8px] text-hot">SYSADMIN NOTE</p>
+            <p className="text-sm leading-relaxed text-ink-soft">{doc.note}</p>
           </div>
           <Section label="DEV JOKE CHEST" color="var(--color-grape)">
             <Bullets items={doc.devJokes} color="var(--color-coin)" />

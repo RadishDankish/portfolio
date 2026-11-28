@@ -14,6 +14,8 @@ const FONT = {
   D: ['11110', '10001', '10001', '10001', '11110'],
   P: ['11110', '10000', '11110', '10000', '10000'],
   B: ['11110', '10001', '11110', '10001', '11110'],
+  C: ['01111', '10000', '10000', '10000', '01111'],
+  N: ['10001', '11001', '10101', '10011', '10001'],
 };
 
 const QUEST_IMAGES = [
@@ -24,7 +26,12 @@ const QUEST_IMAGES = [
   { file: 'quest-dengue.svg', letter: 'D', code: 'QUEST 05', bg: '#FFF3D6', accent: '#FFD23F' },
   { file: 'quest-plant.svg', letter: 'P', code: 'QUEST 06', bg: '#FFE9E4', accent: '#FF6B35' },
   { file: 'quest-angrybirds.svg', letter: 'B', code: 'QUEST 07', bg: '#E8F6FF', accent: '#4CC9F0' },
+  { file: 'quest-digest.svg', letter: 'N', code: 'QUEST 05', bg: '#E4F7FC', accent: '#2E9FD8' },
+  { file: 'quest-careeros.svg', letter: 'C', code: 'QUEST 06', bg: '#E6F9F4', accent: '#00B8A9' },
 ];
+
+// Pass file names to regenerate only those covers: node scripts/gen-quest-images.mjs quest-digest.svg
+const ONLY = process.argv.slice(2);
 
 function glyph(x, y, cell, color) {
   const bits = FONT[QUEST_IMAGES ? '' : ''] && [];
@@ -90,6 +97,32 @@ function motif(kind, ox, oy, s, ink, accent) {
         r(ox + s * 1.4, oy + s * 0.4, s * 0.9, s * 0.9, accent) +
         r(ox + s * 1.65, oy + s * 0.65, s * 0.2, s * 0.2, '#FFF9F0')
       );
+    case 'digest':
+      // envelope carrying three paper lines
+      return (
+        r(ox, oy + s * 0.4, s * 3.0, s * 2.0, '#FFF9F0') +
+        r(ox, oy + s * 0.4, s * 3.0, s * 0.2, ink) +
+        r(ox, oy + s * 2.2, s * 3.0, s * 0.2, ink) +
+        r(ox, oy + s * 0.4, s * 0.2, s * 2.0, ink) +
+        r(ox + s * 2.8, oy + s * 0.4, s * 0.2, s * 2.0, ink) +
+        r(ox + s * 0.5, oy + s * 0.9, s * 0.4, s * 0.4, accent) +
+        r(ox + s * 1.1, oy + s * 1.0, s * 1.4, s * 0.2, ink) +
+        r(ox + s * 1.1, oy + s * 1.45, s * 1.4, s * 0.2, ink) +
+        r(ox + s * 0.5, oy + s * 1.85, s * 2.0, s * 0.15, accent)
+      );
+    case 'careeros':
+      // briefcase with a rising fit-score bar
+      return (
+        r(ox + s * 0.9, oy, s * 1.2, s * 0.25, ink) +
+        r(ox + s * 0.9, oy, s * 0.2, s * 0.6, ink) +
+        r(ox + s * 1.9, oy, s * 0.2, s * 0.6, ink) +
+        r(ox, oy + s * 0.6, s * 3.0, s * 1.9, accent) +
+        r(ox, oy + s * 1.3, s * 3.0, s * 0.2, ink) +
+        r(ox + s * 1.3, oy + s * 1.15, s * 0.4, s * 0.5, '#FFF9F0') +
+        r(ox + s * 3.4, oy + s * 1.6, s * 0.4, s * 0.9, ink) +
+        r(ox + s * 4.0, oy + s * 1.1, s * 0.4, s * 1.4, ink) +
+        r(ox + s * 4.6, oy + s * 0.4, s * 0.4, s * 2.1, accent)
+      );
     default:
       return '';
   }
@@ -103,9 +136,12 @@ const MOTIF_KIND = {
   'quest-dengue.svg': 'dengue',
   'quest-plant.svg': 'plant',
   'quest-angrybirds.svg': 'angrybirds',
+  'quest-digest.svg': 'digest',
+  'quest-careeros.svg': 'careeros',
 };
 
 for (const q of QUEST_IMAGES) {
+  if (ONLY.length && !ONLY.includes(q.file)) continue;
   const dots = [];
   for (let x = 8; x < 640; x += 16) {
     for (let y = 8; y < 360; y += 16) {
@@ -132,4 +168,4 @@ for (const q of QUEST_IMAGES) {
 }
 
 void glyph;
-console.log('generated', QUEST_IMAGES.length, 'images in', root);
+console.log('generated', ONLY.length || QUEST_IMAGES.length, 'images in', root);

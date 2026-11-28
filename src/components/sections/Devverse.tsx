@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { navLinks, worldZones, secretDoc } from '../../data/portfolio';
+import { sectionMeta, worldZones, secretDoc } from '../../data/portfolio';
 import { useGame } from '../../game/GameContext';
 import { sound } from '../../game/sounds';
 import { scrollToSection } from '../../utils/helpers';
@@ -202,8 +202,8 @@ export default function Devverse() {
   return (
     <section id="devverse" ref={sectionRef} className="relative flex min-h-screen flex-col items-center px-4 py-24" aria-label="The Devverse — explorable world">
       <SectionHeader
-        level={navLinks[5].level}
-        codename={navLinks[5].codename}
+        level={sectionMeta('devverse').level}
+        codename={sectionMeta('devverse').codename}
         title="THE DEVVERSE"
         subtitle="An optional explorable world. Every project, research log and contact link here also exists as a dossier above — the city is just a more fun way in."
         accent="var(--color-grape)"

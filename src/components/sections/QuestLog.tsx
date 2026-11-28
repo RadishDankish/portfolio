@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { navLinks, projects } from '../../data/portfolio';
+import { sectionMeta, projects } from '../../data/portfolio';
 import { useGame } from '../../game/GameContext';
 import { sound } from '../../game/sounds';
 import { scrollToSection } from '../../utils/helpers';
@@ -93,8 +93,8 @@ export default function QuestLog() {
   return (
     <section id="projects" className="relative flex min-h-screen flex-col items-center px-4 py-24" aria-label="Quest log">
       <SectionHeader
-        level={navLinks[3].level}
-        codename={navLinks[3].codename}
+        level={sectionMeta('projects').level}
+        codename={sectionMeta('projects').codename}
         title="QUEST LOG"
         subtitle="Please open the dossiers to see the problem, my role, the architecture, the boss fight, and the loot."
         accent="var(--color-blue)"

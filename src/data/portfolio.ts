@@ -84,19 +84,44 @@ export const personalInfo = {
   email: ['danishansari27032005@gmail.com', 'danish23184@iiitd.ac.in'],
   location: 'Nashik, Maharashtra',
   resumeUrl: '/resume.pdf',
+  /* Base stats show evidence, not self-ratings: what each area has actually been used for. */
   stats: [
-    { label: 'DSA', name: 'Data Structures', value: 69, color: '#2E5BFF' },
-    { label: 'WEB', name: 'Web Development', value: 76, color: '#FF3E6C' },
-    { label: 'ML', name: 'Machine Learning', value: 91, color: '#7B2FFF' },
-    { label: 'DL', name: 'Deep Learning', value: 92, color: '#4CC9F0' },
-    { label: 'GEN', name: 'Generative AI', value: 89, color: '#3DDC97' },
-    { label: 'AGT', name: 'Agentic AI', value: 88, color: '#FFD23F' },
+    {
+      label: 'DSA', name: 'Data Structures', color: '#2E5BFF',
+      score: '500+', unit: 'PROBLEMS',
+      proof: ['LeetCode', 'GeeksforGeeks', 'Codeforces'],
+    },
+    {
+      label: 'WEB', name: 'Web Development', color: '#FF3E6C',
+      score: '4', unit: 'BUILDS',
+      proof: ['Auction Platform', 'CareerOS Job Finder', 'Equity Research UI', 'This site'],
+    },
+    {
+      label: 'ML', name: 'Machine Learning', color: '#7B2FFF',
+      score: '3', unit: 'BUILDS',
+      proof: ['Drug Repurposing Predictor', 'Equity Research walk-forward model', 'CareerOS TF-IDF matching'],
+    },
+    {
+      label: 'DL', name: 'Deep Learning', color: '#4CC9F0',
+      score: '5', unit: 'PROJECTS',
+      proof: ['Retina model', 'Diffusion E-field', 'Age CV pipeline', 'Image to LaTeX OCR', 'Plant Disease CNN'],
+    },
+    {
+      label: 'GEN', name: 'Generative AI', color: '#3DDC97',
+      score: '4', unit: 'BUILDS',
+      proof: ['PDF Reader Agent', 'Research Paper Digest', 'Research Agent', 'Equity Research System'],
+    },
+    {
+      label: 'AGT', name: 'Agentic AI', color: '#FFD23F',
+      score: '3', unit: 'SYSTEMS',
+      proof: ['Research Agent', 'Equity Research System', 'Research Paper Digest'],
+    },
   ],
   about: {
     story:
       "I'm a developer who loves learning and building. Whether it's training AI models or making things to make my life easier, I enjoy turning ideas into real projects. You'll often find me reading machine learning research papers, experimenting with generative AI, and constantly exploring new technologies to understand how they work.",
     experience:
-      "I'm an undergraduate researcher at IIIT Delhi working across deep learning, generative AI and Computer Vision - from CNNs to conditional diffusion models. Alongside research, I built full-stack products like a real-time MERN auction platform and multi-agent research systems with LangGraph, RAG, and automated fact-checking.",
+      "I'm an undergraduate researcher at IIIT Delhi working across deep learning, generative AI and Computer Vision - from CNNs to conditional diffusion models. Alongside research, I built full-stack products like a real-time MERN auction platform and a job-discovery pipeline over 10 ATS APIs, plus multi-agent systems with LangGraph, RAG, and automated fact-checking.",
     interests: [
       'Convolutional Networks',
       'Deep Learning',
@@ -130,7 +155,7 @@ export const skills: SkillNode[] = [
     years: 2,
     color: '#FFD23F',
     requires: ['htmlcss'],
-    projects: ['Portfolio Website', 'Auction Platform'],
+    projects: ['Portfolio Website', 'Auction Platform', 'CareerOS Job Finder'],
   },
   {
     id: 'react',
@@ -141,7 +166,7 @@ export const skills: SkillNode[] = [
     years: 2,
     color: '#FF3E6C',
     requires: ['javascript'],
-    projects: ['Portfolio Website', 'Auction Platform'],
+    projects: ['Portfolio Website', 'Auction Platform', 'CareerOS Job Finder', 'Equity Research System'],
   },
   {
     id: 'tailwind',
@@ -152,7 +177,7 @@ export const skills: SkillNode[] = [
     years: 2,
     color: '#4CC9F0',
     requires: ['htmlcss'],
-    projects: ['Portfolio Website'],
+    projects: ['Portfolio Website', 'Auction Platform', 'CareerOS Job Finder'],
   },
   {
     id: 'nodejs',
@@ -163,7 +188,7 @@ export const skills: SkillNode[] = [
     years: 2,
     color: '#3DDC97',
     requires: ['javascript'],
-    projects: ['Auction Platform'],
+    projects: ['Auction Platform', 'CareerOS Job Finder'],
   },
   {
     id: 'express',
@@ -174,7 +199,7 @@ export const skills: SkillNode[] = [
     years: 2,
     color: '#4A3F75',
     requires: ['nodejs'],
-    projects: ['Auction Platform'],
+    projects: ['Auction Platform', 'CareerOS Job Finder'],
   },
   {
     id: 'mongodb',
@@ -185,7 +210,7 @@ export const skills: SkillNode[] = [
     years: 2,
     color: '#00A86B',
     requires: ['nodejs'],
-    projects: ['Auction Platform'],
+    projects: ['Auction Platform', 'CareerOS Job Finder'],
   },
   {
     id: 'jwt',
@@ -207,7 +232,7 @@ export const skills: SkillNode[] = [
     years: 2,
     color: '#FF8C42',
     requires: ['express'],
-    projects: ['Auction Platform', 'Plant Disease Predictor'],
+    projects: ['Auction Platform', 'Equity Research System', 'Plant Disease Predictor'],
   },
   {
     id: 'socketio',
@@ -228,9 +253,20 @@ export const skills: SkillNode[] = [
     proficiency: 74,
     years: 2,
     color: '#FFB020',
-    projects: ['Age Prediction CV Pipeline'],
+    projects: ['Age Prediction CV Pipeline', 'CareerOS Job Finder'],
   },
 
+  {
+    id: 'fastapi',
+    name: 'FastAPI',
+    category: 'WEB DEV',
+    level: 75,
+    proficiency: 75,
+    years: 1,
+    color: '#00B8A9',
+    requires: ['restapi'],
+    projects: ['Equity Research System'],
+  },
   // ML & DL
   {
     id: 'python',
@@ -240,7 +276,7 @@ export const skills: SkillNode[] = [
     proficiency: 91,
     years: 3,
     color: '#2E5BFF',
-    projects: ['Plant Disease Predictor', 'Drug Repurposing Predictor', 'Image to LaTeX OCR', 'Retina Model'],
+    projects: ['Equity Research System', 'Research Paper Digest', 'CareerOS Job Finder', 'Image to LaTeX OCR', 'Retina Model'],
   },
   {
     id: 'numpy_pandas',
@@ -251,7 +287,7 @@ export const skills: SkillNode[] = [
     years: 2,
     color: '#4CC9F0',
     requires: ['python'],
-    projects: ['Drug Repurposing Predictor'],
+    projects: ['Drug Repurposing Predictor', 'Equity Research System'],
   },
   {
     id: 'pytorch',
@@ -284,7 +320,7 @@ export const skills: SkillNode[] = [
     years: 1,
     color: '#FFD23F',
     requires: ['pytorch'],
-    projects: ['Image to LaTeX OCR'],
+    projects: ['Equity Research System'],
   },
   {
     id: 'quantization',
@@ -317,9 +353,42 @@ export const skills: SkillNode[] = [
     years: 1,
     color: '#4A3F75',
     requires: ['pytorch'],
-    projects: [],
+    projects: ['Image to LaTeX OCR'],
   },
 
+  {
+    id: 'rnn',
+    name: 'RNN / LSTM / GRU',
+    category: 'ML & DL',
+    level: 75,
+    proficiency: 75,
+    years: 1,
+    color: '#FF6B35',
+    requires: ['pytorch'],
+    projects: ['Image to LaTeX OCR'],
+  },
+  {
+    id: 'computer_vision',
+    name: 'Computer Vision (OpenCV, YOLOv8)',
+    category: 'ML & DL',
+    level: 75,
+    proficiency: 75,
+    years: 1,
+    color: '#2E5BFF',
+    requires: ['cnn'],
+    projects: ['Age Prediction CV Pipeline'],
+  },
+  {
+    id: 'diffusion',
+    name: 'Diffusion Models',
+    category: 'ML & DL',
+    level: 75,
+    proficiency: 75,
+    years: 1,
+    color: '#FF3E6C',
+    requires: ['pytorch'],
+    projects: ['Diffusion E-Field Model'],
+  },
   // GEN / AGENTIC AI
   {
     id: 'langchain',
@@ -330,7 +399,7 @@ export const skills: SkillNode[] = [
     years: 1,
     color: '#3DDC97',
     requires: ['python'],
-    projects: [],
+    projects: ['Research Agent'],
   },
   {
     id: 'langgraph',
@@ -352,7 +421,7 @@ export const skills: SkillNode[] = [
     years: 1,
     color: '#FFB020',
     requires: ['python'],
-    projects: [],
+    projects: ['Equity Research System'],
   },
   {
     id: 'rag',
@@ -363,7 +432,7 @@ export const skills: SkillNode[] = [
     years: 1,
     color: '#FF8C42',
     requires: ['langchain', 'huggingface'],
-    projects: ['Equity Research System', 'Research Agent'],
+    projects: ['Equity Research System', 'PDF Reader Agent', 'Research Agent'],
   },
   {
     id: 'react_agent',
@@ -374,7 +443,7 @@ export const skills: SkillNode[] = [
     years: 1,
     color: '#4CC9F0',
     requires: ['langgraph'],
-    projects: ['Research Agent'],
+    projects: [],
   },
   {
     id: 'mcp',
@@ -388,6 +457,50 @@ export const skills: SkillNode[] = [
     projects: ['Equity Research System'],
   },
 
+  {
+    id: 'llm_apis',
+    name: 'LLM APIs (OpenRouter)',
+    category: 'GEN AI',
+    level: 75,
+    proficiency: 75,
+    years: 1,
+    color: '#FFD23F',
+    requires: ['python'],
+    projects: ['PDF Reader Agent', 'Research Agent', 'Research Paper Digest'],
+  },
+  {
+    id: 'embeddings',
+    name: 'Embeddings',
+    category: 'GEN AI',
+    level: 75,
+    proficiency: 75,
+    years: 1,
+    color: '#7B2FFF',
+    requires: ['huggingface'],
+    projects: ['PDF Reader Agent', 'CareerOS Job Finder'],
+  },
+  {
+    id: 'vector_db',
+    name: 'Vector DBs (ChromaDB, FAISS)',
+    category: 'GEN AI',
+    level: 75,
+    proficiency: 75,
+    years: 1,
+    color: '#4CC9F0',
+    requires: ['embeddings'],
+    projects: ['PDF Reader Agent', 'Age Prediction CV Pipeline'],
+  },
+  {
+    id: 'llm_eval',
+    name: 'LLM Evaluation',
+    category: 'GEN AI',
+    level: 75,
+    proficiency: 75,
+    years: 1,
+    color: '#3DDC97',
+    requires: ['langchain'],
+    projects: ['Equity Research System', 'Research Agent'],
+  },
   // TOOLS
   {
     id: 'dsa',
@@ -407,7 +520,7 @@ export const skills: SkillNode[] = [
     proficiency: 76,
     years: 2,
     color: '#FF6B35',
-    projects: [],
+    projects: ['Research Paper Digest'],
   },
   {
     id: 'cpp',
@@ -483,58 +596,122 @@ export const projects: Quest[] = [
   {
     id: 'equity-research-system',
     title: 'Equity Research System',
-    summary: 'Autonomous multi-agent system that generates fact-checked equity research reports.',
+    summary: 'Point-in-time multi-agent equity research that checks every claim, grades itself, and measures whether its calls were right.',
     description:
-      'Built a multi-agent stock analysis system using LangGraph that combines financial data, technical indicators, news, company filings, and peer analysis to generate research reports with source-backed insights. Added automated fact-checking, citation verification, bull-vs-bear analysis, and historical backtesting to evaluate the accuracy and reliability of the generated reports.',
+      'Built a multi-agent stock analysis system in LangGraph: give it a ticker and a past date, and specialist agents research the company using only information public on that date — SEC financials, prices, FinBERT-scored news, peers and risks — before bull, bear and debate agents argue it out and a synthesis agent issues a Buy/Hold/Sell rating. Every number is recomputed and every text claim is checked against its cited evidence with an NLI model, then the report is graded and compared with what the stock actually did next.',
     features: [
-      'Multi-agent pipeline over financial data, indicators, news and filings',
-      'Source-backed report generation with citations',
-      'Automated fact-checking and citation verification',
-      'Bull-vs-bear analysis plus historical backtesting for reliability',
+      'Point-in-time data everywhere — filings by filing date, news by publish date, RAG by chunk date',
+      'Fundamental, technical, news, peer and risk agents plus bull, bear and debate agents',
+      'NLI claim verification: 95% accuracy, catches 99.4% of unsupported citations',
+      '120-case real-data benchmark, ablations and a portfolio simulation against baselines',
+      'FastAPI backend, React UI and an MCP server exposing the data tools',
     ],
-    techStack: ['LangGraph', 'RAG', 'MCP', 'Python'],
+    techStack: ['LangGraph', 'RAG', 'NLI', 'FinBERT', 'FastAPI', 'React', 'MCP'],
     github: '',
     live: '',
     image: '/img/quest-equity.svg',
     difficulty: 5,
     boss: {
-      title: 'BOSS: The Hallucination Chimera',
+      title: 'BOSS: The Look-Ahead Phantom',
       description:
-        'Forced every claim to survive automated fact-checking, citation verification and backtesting before it could reach the report.',
+        'A backtest that reads one headline from the future looks brilliant and means nothing. Every data source is filtered by the date the public could see it, and a temporal audit flags anything dated after the analysis date.',
     },
     learnings: [
-      'Architected multi-agent orchestration with LangGraph state machines',
-      'Learned to evaluate LLM output quality with backtesting and citation checks',
+      'Architected multi-agent orchestration as a LangGraph DAG where every number comes from code, not the LLM',
+      'Replaced a lexical claim checker (55% accuracy) with NLI verification (95%), measured on 278 labelled pairs',
+      'Reported an honest negative result: across 120 real cases the ratings had no predictive skill over "always Buy"',
     ],
     xp: 600,
   },
   {
     id: 'research-agent',
     title: 'Research Agent',
-    summary: 'Multi-agent system that turns research papers into summaries, code, and talk scripts.',
+    summary: 'LangGraph pipeline that turns a research paper into a summary, a talk-ready script and runnable code.',
     description:
-      'Designed a multi-agent research automation system in LangGraph with an orchestrator managing three specialized agents for paper retrieval and summarization, code implementation, and presentation scripting. Enabled end-to-end conversion of research papers into structured summaries, working code, and talk-ready scripts.',
+      'Designed a multi-agent research automation system in LangGraph. A Paper Finder agent retrieves a paper from arXiv or Semantic Scholar (or parses a PDF), pauses for human review, then writes a human summary and an implementation spec, looping with an LLM judge until the spec is implementable. A Scripting agent turns the summary into a talk-ready script, and a Coding agent plans, generates and syntax-checks runnable Python. An orchestrator runs the three stages with a hard gate so nothing is built on a rejected spec.',
     features: [
-      'Orchestrator agent delegating to three specialized agents',
-      'Paper retrieval and academic summarization',
-      'Automatic code implementation from paper methods',
-      'Presentation scripting for talk-ready output',
+      'Orchestrator over three specialist graphs: Paper Finder, Scripting and Coding',
+      'Paper retrieval via the arXiv SDK and Semantic Scholar, PDF parsing with PyMuPDF',
+      'Human-in-the-loop checkpoints for the paper choice and the code plan',
+      'LLM-as-judge retry loops on every stage',
+      'Deterministic ast.parse syntax gate before any LLM code review',
     ],
-    techStack: ['LangGraph', 'Multi-Agent', 'GenAI', 'Python'],
+    techStack: ['LangGraph', 'LangChain', 'OpenRouter', 'PyMuPDF', 'Python'],
     github: '',
     live: '',
     image: '/img/quest-research.svg',
     difficulty: 4,
     boss: {
-      title: 'BOSS: Context Overflow',
+      title: 'BOSS: The Confident Compiler',
       description:
-        'Kept long papers inside context limits while preserving the details that matter for faithful summaries and working code.',
+        'An LLM judge will happily approve code that does not even parse. A cheap deterministic ast.parse gate runs first, so the judge only ever reviews code that is syntactically valid.',
     },
     learnings: [
-      'Designed orchestrator-worker multi-agent patterns',
-      'Learned chunking and retrieval strategies for long technical documents',
+      'Designed orchestrator-worker multi-agent patterns with LangGraph state, interrupts and MemorySaver checkpoints',
+      'Used first-class review handlers so the same graph runs interactive, unattended or UI-driven',
+      'Learned where deterministic checks beat LLM judges — and where they only complement them',
     ],
     xp: 450,
+  },
+  {
+    id: 'research-digest-agent',
+    title: 'Research Paper Digest',
+    summary: 'Daily email agent that picks three applied, reproducible papers from peer-reviewed venues — and learns from your votes.',
+    description:
+      'Built an agent that emails three papers a day from peer-reviewed journals, conferences and workshops, chosen to be applied and reproducible rather than theoretical, plus five one-line runners-up. It schedules 24 research domains by weighted deficit, discovers candidates across 116 venues through OpenAlex, OpenReview and Semantic Scholar, ranks them by venue tier, paper genre, recency and citations, and has an LLM write a plain-terms explainer, the research gap and future uses for each pick. Thumbs-up and thumbs-down votes feed back into the domain, venue and genre weights.',
+    features: [
+      '116 venues matched on stable OpenAlex source ids, never on display names',
+      'Three discovery sources: OpenAlex, OpenReview (ICLR, ICML, COLM, TMLR) and Semantic Scholar',
+      'Deficit-based domain scheduling — within 0.1% of target over 400 simulated sends',
+      'Genre classifier (dataset / evaluation / application / method / theory / survey) feeding a readable score',
+      'Feedback loop via a small vote server or a GitHub-issue workflow, run daily on GitHub Actions',
+    ],
+    techStack: ['Python', 'OpenAlex', 'OpenReview', 'Semantic Scholar', 'OpenRouter', 'GitHub Actions'],
+    github: 'https://github.com/RadishDankish/researchpaper_newsletter',
+    live: '',
+    image: '/img/quest-digest.svg',
+    difficulty: 4,
+    boss: {
+      title: 'BOSS: The Name Impostor',
+      description:
+        'Searching OpenAlex sources for "Pattern Recognition" returns CVPR first. Matching venues on stable source ids — with a token-F1 audit tool and a known-confusion blocklist — stopped the wrong journals from leaking into the digest.',
+    },
+    learnings: [
+      'Designed deficit-based scheduling that self-corrects after failed runs, with cooldowns for empty domains',
+      'Built a relevance gate from 31 concept groups instead of a brittle keyword match',
+      'Made a daily cron job safe: history saved before failure points, failure-alert emails and 62 unit tests',
+    ],
+    xp: 500,
+  },
+  {
+    id: 'careeros-job-finder',
+    title: 'CareerOS Job Finder',
+    summary: 'Python job-discovery pipeline over 10 ATS APIs with a MERN dashboard to rank, track and apply.',
+    description:
+      "Built a personal job-discovery system in two halves. A Python agent reads every target company's job board through public ATS JSON APIs (Greenhouse, Lever, Workday, Eightfold and six more), stores postings in SQLite with a state machine that tracks new and expired jobs, then filters them with a country-aware location resolver and a tiered rule-based role classifier before giving each a 0–100 fit score. A MERN web app syncs only approved jobs and adds a Kanban tracker, outreach helpers, a resume matcher and a manual-check list for companies no API can read.",
+    features: [
+      'Scrapers for 10 ATS platforms normalised into one Job model',
+      'SQLite change detection: NEW → ACTIVE → SUSPECTED_CLOSED → EXPIRED',
+      'Gazetteer location resolver (86 countries) with three-valued match / ambiguous / reject logic',
+      'Explainable 0–100 fit score from role tier, seniority, skills and visa constraints',
+      'LLM only for ambiguous titles, every verdict cached; shared JSON rules kept honest by contract tests',
+    ],
+    techStack: ['Python', 'SQLite', 'MongoDB', 'Express', 'React', 'Node.js', 'scikit-learn'],
+    github: '',
+    live: '',
+    image: '/img/quest-careeros.svg',
+    difficulty: 5,
+    boss: {
+      title: 'BOSS: The Silent Zero',
+      description:
+        'About 150 of 340 companies returned zero real jobs. Grouping the failures exposed four scraper bugs — including Workday rejecting page sizes over 20 — and fixing them took NVIDIA, Microsoft and Amazon from junk results to hundreds of real postings.',
+    },
+    learnings: [
+      'Debugged by measuring first: symptom → group the failures → root causes → fix → verify on live APIs → add a guard',
+      'Kept a Python and a Node implementation in agreement with shared JSON rules and contract tests',
+      'Spent expensive intelligence only on the hard 10%: rules first, TF-IDF and embeddings next, an LLM last',
+    ],
+    xp: 600,
   },
   {
     id: 'image-to-latex-ocr',
@@ -699,6 +876,14 @@ export const timeline: TimelineItem[] = [
     description: 'Scored 84%. Physics, chemistry and maths — the original skill tree.',
   },
   {
+    id: 'ach-jee',
+    type: 'achievement',
+    title: '99.34 Percentile — JEE Main',
+    organization: 'National Testing Agency',
+    period: '2023',
+    description: 'Cleared the national engineering entrance in the top 0.66% — the boss fight that unlocked IIIT Delhi.',
+  },
+  {
     id: 'ach-odyssey',
     type: 'achievement',
     title: 'Organizer — Arcade Games',
@@ -715,6 +900,14 @@ export const timeline: TimelineItem[] = [
     description: 'CGPA 8.72. Focus on machine learning, deep learning and software engineering.',
   },
   {
+    id: 'ach-dsa',
+    type: 'achievement',
+    title: '500+ Problems Solved',
+    organization: 'LeetCode · GeeksforGeeks · Codeforces',
+    period: '2023 — Present',
+    description: 'Grinding data structures and algorithms one problem at a time — 500+ cleared across three judges.',
+  },
+  {
     id: 'exp-retina',
     type: 'experience',
     title: 'Undergraduate Researcher',
@@ -722,33 +915,6 @@ export const timeline: TimelineItem[] = [
     period: 'Aug 2025 — Dec 2025',
     description:
       'Engineered and optimized CNN architectures with dilated convolutions and skip connections to predict retinal firing rates from salamander neural datasets — improving prediction correlation from 0.744 to 0.770, closing 68% of the gap to the 0.780 theoretical ceiling.',
-  },
-  {
-    id: 'exp-auction',
-    type: 'experience',
-    title: 'Auction Platform',
-    organization: 'Full-Stack Build · MERN',
-    period: 'May 2026 — Present',
-    description:
-      'Built AuctionHub, a MERN auction platform with email-OTP auth, real-time Socket.IO bidding, a cron-driven auction lifecycle and atomic bid updates under concurrency.',
-  },
-  {
-    id: 'exp-ocr',
-    type: 'experience',
-    title: 'Image to LaTeX OCR',
-    organization: 'Deep Learning Build · PyTorch',
-    period: 'Jun 2026',
-    description:
-      'CNN-LSTM with a bidirectional GRU row encoder and coverage attention for converting formula images into LaTeX, trained on im2latex-100k — 38.8% exact match and 80.4 BLEU-4 on the full test split.',
-  },
-  {
-    id: 'exp-research-agent',
-    type: 'experience',
-    title: 'Research Agent',
-    organization: 'Multi-Agent Systems · LangGraph',
-    period: 'Jul 2026 — Present',
-    description:
-      'Orchestrator agent managing three specialized agents for paper retrieval, code implementation and presentation scripting.',
   },
   {
     id: 'exp-diffusion',
@@ -780,9 +946,9 @@ export const timeline: TimelineItem[] = [
 
 export const socialLinks: SocialLink[] = [
   { name: 'GitHub', url: 'https://github.com/RadishDankish', icon: 'github', color: '#FF3E6C' },
-  { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin', color: '#2E5BFF' },
-  { name: 'Twitter/X', url: 'https://twitter.com', icon: 'twitter', color: '#4CC9F0' },
-  { name: 'Instagram', url: 'https://instagram.com', icon: 'instagram', color: '#7B2FFF' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/danish-ansari-3520a1278/', icon: 'linkedin', color: '#2E5BFF' },
+  { name: 'Twitter/X', url: 'https://x.com/bootedradish/', icon: 'twitter', color: '#4CC9F0' },
+  { name: 'Instagram', url: 'https://instagram.com/dankishradish', icon: 'instagram', color: '#7B2FFF' },
   { name: 'Email', url: `mailto:${personalInfo.email[0]}`, icon: 'email', color: '#FFD23F' },
 ];
 
@@ -799,17 +965,22 @@ export const navLinks: SectionLevel[] = [
   { id: 'about', label: 'CHARACTER', short: 'Character', level: 2, codename: 'CHARACTER SELECT' },
   { id: 'skills', label: 'SKILL TREE', short: 'Skills', level: 3, codename: 'SKILL TREE' },
   { id: 'projects', label: 'QUESTS', short: 'Quests', level: 4, codename: 'QUEST LOG' },
-  { id: 'timeline', label: 'CAMPAIGN', short: 'Campaign', level: 5, codename: 'ORIGIN STORY' },
-  { id: 'devverse', label: 'DEVVERSE', short: 'World', level: 6, codename: 'THE DEVVERSE' },
-  { id: 'terminal', label: 'DEBUG', short: 'Debug', level: 7, codename: 'DEBUG CONSOLE' },
-  { id: 'socials', label: 'CONTINUE?', short: 'Continue', level: 8, codename: 'CONTINUE SCREEN' },
+  { id: 'research', label: 'RESEARCH', short: 'Research', level: 5, codename: 'RESEARCH LAB' },
+  { id: 'timeline', label: 'CAMPAIGN', short: 'Campaign', level: 6, codename: 'ORIGIN STORY' },
+  { id: 'devverse', label: 'DEVVERSE', short: 'World', level: 7, codename: 'THE DEVVERSE' },
+  { id: 'terminal', label: 'DEBUG', short: 'Debug', level: 8, codename: 'DEBUG CONSOLE' },
+  { id: 'socials', label: 'CONTINUE?', short: 'Continue', level: 9, codename: 'CONTINUE SCREEN' },
 ];
+
+/** Look a section's level metadata up by id, so inserting a level never shifts another section's header. */
+export const sectionMeta = (id: string): SectionLevel => navLinks.find((l) => l.id === id) ?? navLinks[0];
 
 export const coins: CoinSpot[] = [
   { id: 'coin-hero', section: 'hero', x: 12, y: 70, label: 'HIDDEN IN PLAIN SIGHT' },
   { id: 'coin-about', section: 'about', x: 88, y: 25, label: 'BEHIND THE STATS' },
   { id: 'coin-skills', section: 'skills', x: 8, y: 40, label: 'TREE HUGGER' },
   { id: 'coin-projects', section: 'projects', x: 92, y: 60, label: 'LOOT GOBLIN' },
+  { id: 'coin-research', section: 'research', x: 7, y: 30, label: 'PEER REVIEWED' },
   { id: 'coin-timeline', section: 'timeline', x: 6, y: 75, label: 'TIME TRAVELER' },
   { id: 'coin-devverse', section: 'devverse', x: 93, y: 30, label: 'OTHER SIDE OF THE MAP' },
   { id: 'coin-terminal', section: 'terminal', x: 90, y: 30, label: 'CONSOLE COWBOY' },
@@ -834,6 +1005,7 @@ export const terminalCommands = [
   'skills',
   'stack',
   'projects',
+  'research',
   'timeline',
   'stats',
   'achievements',
@@ -850,6 +1022,8 @@ export const terminalAliases: Record<string, string> = {
   techstack: 'stack',
   ls: 'projects',
   quests: 'projects',
+  lab: 'research',
+  papers: 'research',
   cv: 'resume',
   savedata: 'resume',
   email: 'contact',
@@ -948,31 +1122,72 @@ export const questDocs: Record<string, QuestDoc> = {
   },
   'equity-research-system': {
     problem:
-      'LLM-generated research reports are fast but untrustworthy — they hallucinate numbers and cite nothing. The question: can agents produce equity research you would actually stake a decision on?',
+      'Most "AI stock pickers" just ask a chatbot. That hallucinates numbers, cites nothing, and nobody measures whether the advice was right. The question: can agents produce equity research where every claim is checkable and the calls are graded against reality?',
     approach:
-      'Composed a multi-agent LangGraph pipeline that gathers financial data, technical indicators, news, filings and peer analysis — then forces every claim through automated fact-checking, citation verification, bull-vs-bear analysis and historical backtesting before it reaches the report.',
+      'Evaluation first. Run the analysis as of a past date using only information public on that date, let specialist agents build the case, verify every claim against its cited evidence, grade the report on five dimensions, then look up what actually happened over 3, 6 and 12 months and compare with simple baselines.',
     architecture:
-      'LangGraph orchestrator with specialized data agents · RAG over filings and news with citations · MCP-connected data tools · Fact-check + citation-verification agents · Backtesting harness scoring report conclusions against history.',
+      'LangGraph DAG: planner → ingestion → fundamental → technical → news → peer → risk → bull / bear → debate → synthesis → verification → judges → evaluation · Point-in-time RAG over filings and news · FinBERT headline sentiment · NLI claim verifier with optional LLM second opinion · Walk-forward ML model · FastAPI + React + Tailwind UI · MCP server for the data tools · 72 pytest tests.',
     results:
-      'Reports are generated with source-backed insights and measurable reliability checks — accuracy is evaluated, not assumed.',
+      'NLI verification reached 95.0% accuracy on 278 labelled claim/evidence pairs, catching 99.4% of unsupported citations (the old lexical check: 54.7%). On 120 real cases across 10 large US stocks from 2019–2024 the reports scored a mean 96.8 from the judges — but the ratings had no predictive skill over always saying "Buy", and that negative result is documented rather than hidden.',
     contributions: [
-      'Designed the multi-agent orchestration and state flow in LangGraph',
-      'Built the fact-checking and citation-verification layer',
-      'Implemented bull-vs-bear analysis and historical backtesting for report evaluation',
+      'Designed the point-in-time data layer and the temporal audit that flags any future-dated input',
+      'Built the 13-stage LangGraph pipeline where every number and rating comes from code, not the LLM',
+      'Replaced lexical claim checking with NLI verification and measured both on a labelled set',
+      'Ran the 120-case benchmark, the architecture ablation and the portfolio simulation',
+      'Shipped the FastAPI backend, React frontend and MCP server',
     ],
     links: [],
   },
   'research-agent': {
     problem:
-      'Reading a research paper end-to-end takes hours; reproducing it takes days. I wanted an agent that turns a paper into a summary, a working implementation, and a talk — automatically.',
+      'Reading a research paper end-to-end takes hours; reproducing it takes days. I wanted an agent that turns a paper into a summary, a working implementation and a talk — without silently building on a bad reading of the paper.',
     approach:
-      'Built an orchestrator agent in LangGraph that delegates to three specialized agents: one for paper retrieval and summarization, one for code implementation, and one for presentation scripting — each feeding the next.',
+      'Split the job into three LangGraph agents under an orchestrator. The Paper Finder retrieves the paper, pauses for human review, writes a human summary plus an implementation spec and loops with an LLM judge until the spec is implementable. Only then do the Scripting and Coding agents run — the orchestrator hard-gates them on an approved spec.',
     architecture:
-      'Orchestrator-worker pattern in LangGraph · Retrieval + summarization agent · Code-generation agent grounded in the paper\'s methods · Presentation-scripting agent producing talk-ready output.',
+      'Four LangGraph graphs (orchestrator, Paper Finder, Scripting, Coding) · arXiv SDK + Semantic Scholar Graph API + PyMuPDF for retrieval · LangChain + OpenRouter LLM layer · Coding flow: plan → human plan review → generate → ast.parse syntax gate → LLM judge → write to disk · MemorySaver checkpoints and run_summary.json.',
+    results:
+      'One run turns a topic, PDF or Markdown paper into a plain-English summary, a short talk script and runnable code — demoed end to end on DeepLabV3.',
     contributions: [
-      'Designed the orchestrator and the three-worker decomposition',
-      'Built the retrieval and academic summarization pipeline',
-      'Wired paper → code → script end-to-end conversion',
+      'Designed the orchestrator and the three-agent decomposition with a hard gate between stages',
+      'Built paper retrieval, PDF extraction and the dual summary (human + implementation spec)',
+      'Added human-in-the-loop checkpoints with pluggable review handlers',
+      'Implemented the judge retry loops and the deterministic syntax gate for generated code',
+    ],
+    links: [],
+  },
+  'research-digest-agent': {
+    problem:
+      'Paper feeds are either a firehose of preprints or a list of theory you can\'t build on. I wanted three peer-reviewed papers a day that a student could actually extend — a dataset to grow, an evaluation to redo, or a method to apply to a new problem.',
+    approach:
+      'Turned a hand-curated master list of research domains and venues into config, then built a daily pipeline: pick the domain furthest behind its target share, discover candidates only from accepted papers at known venues, score them with separate readable terms, and let an LLM explain the top three from their abstracts alone. Votes on each pick nudge the weights, bounded so one click never rewrites them.',
+    architecture:
+      'Weighted deficit scheduler over 24 domains · Venue-gated discovery: OpenAlex (pinned source ids), OpenReview (exact content.venueid acceptance, cached listings) and Semantic Scholar · Genre classifier + 31 concept-group relevance gate · Ranking: venue tier + genre + dataset mention + recency + citations (missing citations imputed, not zeroed) · OpenRouter LLM with three-model fallback · Feedback server or GitHub-issue workflow · GitHub Actions daily cron.',
+    results:
+      'All 116 venues are wired with zero unresolved, the schedule stays within 0.1% of every domain\'s target over 400 simulated sends, and the run falls through to the next domain instead of failing when one comes back empty.',
+    contributions: [
+      'Built venue resolution and the audit tool that accepts a candidate only on a close token-F1 name match and recent works',
+      'Wired OpenReview acceptance by exact venue id, with offset-paginated search as a token-free fallback',
+      'Designed the ranking terms, the genre classifier and the concept-group relevance gate',
+      'Built the feedback loop, domain cooldowns, failure alerts and duplicate-proof history',
+      'Wrote 62 unit tests, including vocabulary tests against cross-domain leakage',
+    ],
+    links: [],
+  },
+  'careeros-job-finder': {
+    problem:
+      'Job hunting means opening 200+ careers pages, most showing senior roles in other countries. And my first version leaked jobs in China onto the dashboard while silently returning nothing for half the companies.',
+    approach:
+      'Read job data at the source — the public JSON APIs of each company\'s applicant tracking system — then judge every new posting in order: right location, right role family, right seniority, then a fit score that ranks rather than decides. Rules handle the easy 90%; similarity and an LLM handle only the uncertain titles, with every answer cached.',
+    architecture:
+      'Python collector: discovery (verified boards first) → 10 ATS scrapers → SQLite with a job-status state machine → geo resolver → role classifier → fit scorer → email digest · Shared geo.json and role_rules.json read by both Python and Node · Node/Express API syncing approved jobs into MongoDB · React + Vite + Tailwind website with Jobs, Tracker, Companies and Manual-check views.',
+    results:
+      '174 of 268 target companies are now tracked automatically, the rest go to a 7-day manual checklist, and the website holds about 2,000 jobs that all match the location and role preferences — backed by 220 Python tests and 147 shared contract-test cases.',
+    contributions: [
+      'Wrote the ATS scrapers and the discovery logic that prefers verified boards over marketing pages',
+      'Replaced a "foreign words" blocklist with a gazetteer-based, three-valued location resolver',
+      'Designed the tiered role classifier and the explainable fit score',
+      'Kept the Python and Node filters in sync with shared rule files and contract tests',
+      'Traced the zero-results problem to four scraper bugs and fixed each against the live API',
     ],
     links: [],
   },
@@ -1063,6 +1278,10 @@ export const questDocs: Record<string, QuestDoc> = {
 export interface ResearchDoc {
   id: string;
   title: string;
+  role: string;
+  status: 'complete' | 'ongoing';
+  /** One headline number or state for the research card. */
+  highlight: { value: string; label: string };
   lab: string;
   period: string;
   guide: string;
@@ -1079,7 +1298,10 @@ export const researchDocs: ResearchDoc[] = [
   {
     id: 'research-retina',
     title: 'Large-Scale Model of the Retina',
-    lab: 'Neural Lab — IIIT Delhi',
+    role: 'Undergraduate Researcher',
+    status: 'complete',
+    highlight: { value: '0.744 → 0.770', label: 'PREDICTION CORRELATION · 68% OF THE GAP TO THE 0.780 CEILING' },
+    lab:'Neural Lab — IIIT Delhi',
     period: 'Aug 2025 — Dec 2025',
     guide: 'Prof. Shamik Sarkar',
     problem:
@@ -1101,7 +1323,10 @@ export const researchDocs: ResearchDoc[] = [
   {
     id: 'research-diffusion',
     title: 'Diffusion-Based Electric Field Prediction',
-    lab: 'Neural Lab — IIIT Delhi',
+    role: 'Undergraduate Researcher',
+    status: 'ongoing',
+    highlight: { value: '3D E-FIELDS', label: 'LEARNED SURROGATE FOR EM SIMULATION · BENCHMARKED VS SOLVER' },
+    lab:'Neural Lab — IIIT Delhi',
     period: 'Aug 2026 — Present',
     guide: 'Prof. Shamik Sarkar',
     problem:
@@ -1122,7 +1347,10 @@ export const researchDocs: ResearchDoc[] = [
   {
     id: 'research-age-cv',
     title: 'CV Pipeline for Age Prediction',
-    lab: 'Neural Lab — IIIT Delhi',
+    role: 'Undergraduate Assistant',
+    status: 'ongoing',
+    highlight: { value: 'DETECT → EMBED → MATCH', label: 'YOLOv8 · ARCFACE · FAISS · POSTGRESQL' },
+    lab:'Neural Lab — IIIT Delhi',
     period: 'Aug 2026 — Present',
     guide: 'Prof. Gaurav Ahuja',
     problem:
@@ -1166,8 +1394,8 @@ export const conceptDocs: ConceptDoc[] = [
     title: 'RAG',
     note: 'CONCEPT NOTE — NOT A PROJECT',
     detail:
-      'Retrieval-augmented generation: ground model outputs in fetched documents. Used in the Equity Research System so every claim in a report can carry a citation instead of a hallucination.',
-    usedIn: ['Equity Research System'],
+      'Retrieval-augmented generation: ground model outputs in fetched documents. Used in the Equity Research System so every claim in a report can carry a citation instead of a hallucination, and in the PDF Reader Agent to answer from the exact chunks it cites.',
+    usedIn: ['Equity Research System', 'PDF Reader Agent'],
   },
   {
     id: 'concept-mcp',
@@ -1203,8 +1431,8 @@ export const secretDoc = {
   tagline: 'RESTRICTED — SIMULATION LAYER',
   body: 'The corrupted wall finally flickers out. Behind it, a single terminal is still on. The screen reads:',
   quote: 'git commit -m "first" — everyone starts somewhere.',
-  placeholder:
-    '[PLACEHOLDER FOR DANISH TO FILL IN: the story of your first real commit — the project, the mistake, what it taught you. Swap this text in src/data/portfolio.ts.]',
+  note:
+    'You discovered all five zones to open this wall — more exploring than most visitors ever do. Thanks for playing this far. If you liked the ride, the Continue screen is one scroll away.',
   devJokes: [
     'It works on my machine.',
     'Works as intended. The intent changes weekly.',

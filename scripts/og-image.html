@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+  Link-preview image (Open Graph / Twitter card), 1200x630.
+  Regenerate public/og-image.png after editing (PowerShell, from the repo root):
+    & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --disable-gpu --hide-scrollbars `
+      --window-size=1200,630 --virtual-time-budget=8000 `
+      --screenshot="$PWD\public\og-image.png" "file:///$PWD/scripts/og-image.html"
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #fff9f0; --paper: #ffeed6; --ink: #1a1035; --ink-soft: #4a3f75;
+        --hot: #ff3e6c; --blue: #2e5bff; --coin: #ffd23f; --lime: #3ddc97; --grape: #7b2fff;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        background-color: var(--cream);
+        background-image: radial-gradient(rgba(26, 16, 53, 0.09) 1.6px, transparent 1.7px);
+        background-size: 16px 16px;
+        font-family: 'Space Grotesk', sans-serif;
+        color: var(--ink);
+      }
+      .frame { position: absolute; inset: 0; border: 12px solid var(--ink); }
+      .pixel { font-family: 'Press Start 2P', monospace; }
+      .content { position: absolute; left: 64px; top: 58px; width: 760px; }
+      .eyebrow { font-size: 16px; color: var(--hot); letter-spacing: 1px; }
+      .name { margin-top: 24px; font-size: 50px; line-height: 1.25; text-shadow: 5px 5px 0 var(--coin); }
+      .role { margin-top: 26px; font-size: 34px; font-weight: 700; }
+      .sub { margin-top: 10px; font-size: 24px; font-weight: 500; color: var(--ink-soft); }
+      .stats { margin-top: 34px; display: flex; gap: 18px; }
+      .stat {
+        background: var(--cream); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+        padding: 14px 16px; min-width: 200px;
+      }
+      .stat .v { font-size: 20px; }
+      /* Press Start 2P has no arrow glyph, so draw it in the mono font. */
+      .stat .v .arrow { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 24px; margin: 0 4px; color: var(--hot); }
+      .stat .l { margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+      .avatar-card {
+        position: absolute; right: 70px; top: 70px; background: var(--paper);
+        border: 6px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); padding: 22px;
+      }
+      .avatar-card .tag { position: absolute; top: -14px; left: 16px; background: var(--paper); padding: 0 8px; font-size: 12px; color: var(--hot); }
+      .avatar { display: grid; grid-template-columns: repeat(8, 30px); background: var(--cream); border: 4px solid var(--ink); padding: 12px; }
+      .avatar div { width: 30px; height: 30px; }
+      .badge { margin-top: 18px; text-align: center; background: var(--grape); color: var(--cream); font-size: 11px; padding: 9px 6px; border: 3px solid var(--ink); }
+      .bar {
+        position: absolute; left: 12px; right: 12px; bottom: 12px; height: 66px; background: var(--ink);
+        display: flex; align-items: center; justify-content: space-between; padding: 0 52px;
+      }
+      .url { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 26px; color: var(--lime); }
+      .insert { font-size: 15px; color: var(--coin); }
+    </style>
+  </head>
+  <body>
+    <div class="frame"></div>
+
+    <div class="content">
+      <p class="pixel eyebrow">PLAYER ONE — PORTFOLIO</p>
+      <h1 class="pixel name">DANISH NAZIB<br />ANSARI</h1>
+      <p class="role">AI/ML Engineer · Full-Stack Developer</p>
+      <p class="sub">Undergraduate researcher · IIIT Delhi (CS &amp; Biosciences)</p>
+      <div class="stats">
+        <div class="stat"><p class="pixel v">0.744<span class="arrow">→</span>0.770</p><p class="l">RETINA MODEL CORRELATION</p></div>
+        <div class="stat"><p class="pixel v">38.8%</p><p class="l">LATEX OCR EXACT MATCH</p></div>
+        <div class="stat"><p class="pixel v">99.34</p><p class="l">JEE MAIN PERCENTILE</p></div>
+      </div>
+    </div>
+
+    <div class="avatar-card">
+      <span class="pixel tag">P1 — READY</span>
+      <div class="avatar" id="avatar"></div>
+      <p class="pixel badge">ENGINEER SUPREME</p>
+    </div>
+
+    <div class="bar">
+      <span class="url">dankishradish.vercel.app</span>
+      <span class="pixel insert">INSERT COIN ▶</span>
+    </div>
+
+    <script>
+      // Same sprite as the Character Select avatar (src/components/sections/CharacterSelect.tsx).
+      const AVATAR = ['..gggg..', '.gggggg.', 'gggggggg', 'ggwwwwgg', 'gwkwwkwg', 'gwwwwwwg', 'gwwmmwwg', '.gwwwwg.', '..gggg..', '..bbbb..'];
+      const COLORS = { g: '#7b2fff', w: '#fff9f0', k: '#1a1035', m: '#1a1035', b: '#2e5bff' };
+      const el = document.getElementById('avatar');
+      for (const row of AVATAR) for (const ch of row) {
+        const d = document.createElement('div');
+        d.style.background = COLORS[ch] || 'transparent';
+        el.appendChild(d);
+      }
+    </script>
+  </body>
+</html>

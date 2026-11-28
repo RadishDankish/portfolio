@@ -12,7 +12,7 @@ type SoundName =
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
-  private enabled = true;
+  private enabled = false; // muted until the visitor turns sound on
 
   setEnabled(on: boolean) {
     this.enabled = on;

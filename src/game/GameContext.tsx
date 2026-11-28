@@ -64,7 +64,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [skillsUnlocked, setSkillsUnlocked] = useState<string[]>([]);
   const [questsOpened, setQuestsOpened] = useState<string[]>([]);
   const [unlockedAchievements, setUnlockedAchievements] = useState<string[]>([]);
-  const [soundOn, setSoundOn] = useState(true);
+  const [soundOn, setSoundOn] = useState(false);
   const [godMode, setGodMode] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [zonesDiscovered, setZonesDiscovered] = useState<string[]>([]);

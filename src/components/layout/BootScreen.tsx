@@ -17,39 +17,40 @@ export default function BootScreen({ onDone }: { onDone: () => void }) {
   const [done, setDone] = useState(false);
   const finished = useRef(false);
 
+  // The updater stays pure (React may run it twice); the interval stops once loading completes.
+  const loaded = progress >= 100;
   useEffect(() => {
+    if (loaded) return;
     const tick = setInterval(() => {
-      setProgress((p) => {
-        const next = p + Math.random() * 9 + 2;
-        if (next >= 100) {
-          clearInterval(tick);
-          return 100;
-        }
-        return next;
-      });
+      setProgress((p) => Math.min(100, p + Math.random() * 9 + 2));
     }, 40);
     return () => clearInterval(tick);
-  }, []);
-
-  useEffect(() => {
-    if (progress < 100) return;
-    const t = setTimeout(() => {
-      setDone(true);
-      try {
-        sound.play('start');
-      } catch {
-        /* audio is optional */
-      }
-      // STOP here — wait for the player to press start. No auto-dismiss.
-    }, 450);
-    return () => clearTimeout(t);
-  }, [progress, onDone]);
+  }, [loaded]);
 
   const skip = () => {
     if (finished.current) return;
     finished.current = true;
     onDone();
   };
+
+  useEffect(() => {
+    if (progress < 100) return;
+    const ready = setTimeout(() => {
+      setDone(true);
+      try {
+        sound.play('start');
+      } catch {
+        /* audio is optional */
+      }
+    }, 450);
+    // Auto-continue so nobody has to find the start button; a click or key skips sooner.
+    const auto = setTimeout(skip, 1300);
+    return () => {
+      clearTimeout(ready);
+      clearTimeout(auto);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [progress]);
 
   useEffect(() => {
     const onKey = () => skip();
@@ -100,11 +101,11 @@ export default function BootScreen({ onDone }: { onDone: () => void }) {
         </div>
 
         {done && (
-          <p className="font-pixel mt-6 text-center text-xs text-coin blink">PRESS START</p>
+          <p className="font-pixel mt-6 text-center text-xs text-coin blink">STARTING…</p>
         )}
         {!done && (
           <p className="font-pixel mt-6 text-center text-[9px] text-coin blink">
-            CLICK OR PRESS ANY KEY TO CONTINUE
+            CLICK OR PRESS ANY KEY TO SKIP
           </p>
         )}
       </div>
